@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>National Auto Store | Industrial Oil, Bearings & Flour Mill Spares in Pipariya</title>
+  <title>National Auto Store | Industrial Oil, Bearings &amp; Flour Mill Spares in Pipariya</title>
+  <meta name="description" content="National Auto Store in Mangalwara Bazaar, Pipariya, MP - Authorized supplier of industrial oil, grease, NBC bearings, Chirag, Olva, Laxmi & Choyal flour mills, emery stones, diesel generator parts, nuts, bolts & tools." />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,14 +22,15 @@
           },
           colors: {
             nas: {
-              navy: '#14181D',
-              navyDeep: '#0B0D0F',
-              steel: '#B45309',
-              steelHover: '#92400E',
-              sky: '#F59E0B',
-              skyLight: '#FBBF24',
-              stoneBg: '#FAF8F5',
-              stoneCard: '#F3EFEA',
+              obsidian: '#0B0D0F',
+              charcoal: '#13161B',
+              slate: '#1E242B',
+              amber: '#F59E0B',
+              amberLight: '#FBBF24',
+              amberDark: '#D97706',
+              bronze: '#92400E',
+              stone: '#FAF8F5',
+              stoneCard: '#F2EFE9',
               stoneBorder: '#E5DFD5',
             }
           }
@@ -39,35 +41,55 @@
 
   <style>
     /* =====================================================================
-       CUSTOM STYLES: OBSIDIAN, MOLTEN AMBER & WARM STONE INDUSTRIAL THEME
+       BASE THEME: INDUSTRIAL OBSIDIAN, MOLTEN AMBER GOLD & WARM STONE
        ===================================================================== */
     body {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       background-color: #FAF8F5;
-      color: #14181D;
+      color: #13161B;
       overflow-x: hidden;
+    }
+
+    /* 1-Tap Mobile Reliability for All Buttons & WhatsApp Links */
+    .tap-btn {
+      min-height: 48px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      position: relative;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    /* Hide Scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* Hero Deep Obsidian Charcoal Radial Glow */
     .hero-obsidian-bg {
       background:
-        radial-gradient(circle at 72% 48%, rgba(245, 158, 11, 0.22) 0%, rgba(180, 83, 9, 0.10) 36%, rgba(11, 13, 15, 0) 68%),
-        linear-gradient(135deg, #090B0D 0%, #12161B 48%, #1C2128 100%);
+        radial-gradient(circle at 74% 46%, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.11) 36%, rgba(11, 13, 15, 0) 68%),
+        linear-gradient(135deg, #0B0D0F 0%, #13161B 50%, #1E242B 100%);
     }
 
-    /* Footer Obsidian Slate Gradient */
+    /* Footer Deep Obsidian Gradient */
     .footer-obsidian-bg {
-      background: linear-gradient(180deg, #161A20 0%, #0D1014 100%);
+      background: linear-gradient(180deg, #13161B 0%, #0B0D0F 100%);
     }
 
-    /* Navigation Link Underline Slide Hover */
+    /* Navigation Underline Slide Hover */
     .nav-link {
       position: relative;
       padding-bottom: 4px;
       color: #E7E5E4;
       font-size: 0.875rem;
-      font-weight: 500;
+      font-weight: 600;
       transition: color 0.25s ease;
+      touch-action: manipulation;
     }
     .nav-link::after {
       content: '';
@@ -86,58 +108,71 @@
       width: 100%;
     }
 
-    /* Dropdown Hover Reveal */
+    /* Desktop Dropdown Reveal */
     .dropdown-group:hover .dropdown-panel {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
     }
 
-    /* Product Carousel Cards */
-    .product-card {
+    /* Tall Sector Carousel Cards */
+    .sector-card {
       position: relative;
       height: 410px;
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      border: 1px solid rgba(245, 158, 11, 0.16);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      border: 1px solid rgba(245, 158, 11, 0.2);
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
                   box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
                   border-color 0.38s ease;
     }
-    .product-card:hover {
-      transform: translateY(-7px);
-      border-color: rgba(245, 158, 11, 0.65);
-      box-shadow: 0 24px 44px -14px rgba(11, 13, 15, 0.42);
-    }
-    .product-card-bg {
+    .sector-card-bg {
       transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .product-card:hover .product-card-bg {
-      transform: scale(1.08);
-    }
-    .product-card-title {
+    .sector-card-title {
       transition: transform 0.35s ease;
     }
-    .product-card:hover .product-card-title {
-      transform: translateY(-6px);
-    }
-    .product-card-cta {
+    .sector-card-cta {
       opacity: 0;
       transform: translateY(10px);
       transition: opacity 0.32s ease, transform 0.32s ease;
     }
-    .product-card:hover .product-card-cta {
-      opacity: 1;
-      transform: translateY(0);
+
+    @media (hover: hover) {
+      .sector-card:hover {
+        transform: translateY(-7px);
+        border-color: rgba(251, 191, 36, 0.7);
+        box-shadow: 0 24px 44px -14px rgba(11, 13, 15, 0.45);
+      }
+      .sector-card:hover .sector-card-bg {
+        transform: scale(1.08);
+      }
+      .sector-card:hover .sector-card-title {
+        transform: translateY(-6px);
+      }
+      .sector-card:hover .sector-card-cta {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
-    /* Frosted Circular Carousel Arrow Buttons */
+    /* Ensure mobile/touch users see card actions immediately on 1 tap */
+    @media (hover: none) {
+      .sector-card-cta {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+      }
+    }
+
+    /* Frosted Glass Carousel Controls */
     .carousel-arrow-btn {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 9999px;
-      background: rgba(20, 24, 29, 0.58);
+      background: rgba(19, 22, 27, 0.74);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(251, 191, 36, 0.45);
@@ -145,436 +180,463 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
       transition: all 0.25s ease;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
     }
-    .carousel-arrow-btn:hover {
+    .carousel-arrow-btn:hover,
+    .carousel-arrow-btn:active {
       background: #F59E0B;
       color: #0B0D0F;
       border-color: #FBBF24;
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
-    /* Subtle Hero Technical Emblem Float */
-    @keyframes pulseGlow {
+    /* Hero Technical Vector Ambient Glow */
+    @keyframes amberPulseGlow {
       0%, 100% {
         filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.35));
       }
       50% {
-        filter: drop-shadow(0 0 32px rgba(251, 191, 36, 0.62));
+        filter: drop-shadow(0 0 34px rgba(251, 191, 36, 0.65));
       }
     }
-    .hero-wireframe-glow {
-      animation: pulseGlow 4.5s ease-in-out infinite;
+    .hero-emblem-glow {
+      animation: amberPulseGlow 4.5s ease-in-out infinite;
     }
 
-    /* Map Pulse Ring for Pipariya, MP */
-    @keyframes mapRipple {
+    /* Map Pin Radar Pulse */
+    @keyframes mapRadarPulse {
       0% {
         transform: scale(0.85);
-        opacity: 0.85;
+        opacity: 0.9;
       }
       100% {
-        transform: scale(2.2);
+        transform: scale(2.35);
         opacity: 0;
       }
     }
     .map-pin-pulse {
       transform-origin: center;
       transform-box: fill-box;
-      animation: mapRipple 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+      animation: mapRadarPulse 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
     }
   </style>
 </head>
 
-<body class="antialiased selection:bg-nas-sky selection:text-nas-navyDeep">
+<body class="antialiased selection:bg-nas-amber selection:text-nas-obsidian">
 
   <!-- ===================================================================== -->
-  <!-- SECTION 1: HERO & TOP NAVIGATION                                      -->
+  <!-- SECTION 1: STICKY OBSIDIAN NAVBAR & SPLIT HERO                        -->
   <!-- ===================================================================== -->
-  <header id="home" class="relative hero-obsidian-bg text-white overflow-hidden">
+  <nav class="sticky top-0 z-40 bg-[#0B0D0F]/95 backdrop-blur-md border-b border-white/10 text-white">
+    <div class="max-w-[1280px] mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
 
-    <!-- Subtle Ambient Particle / Blueprint Grid Dots -->
-    <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(251,191,36,0.32) 1px, transparent 1px); background-size: 36px 36px;"></div>
-
-    <!-- Top Navigation Bar -->
-    <nav class="relative z-30 max-w-[1280px] mx-auto px-6 lg:px-12 h-24 flex items-center justify-between">
-      <!-- Brand Mark: Overlapping Geometric Squares + NATIONAL AUTO STORE -->
-      <a href="#home" class="flex items-center gap-3.5 group">
+      <!-- Overlapping Geometric Square Logo + Brand Name -->
+      <a href="#home" class="flex items-center gap-3.5 group min-w-0">
         <div class="relative w-8 h-8 flex-shrink-0">
           <span class="absolute top-0 left-0 w-5 h-5 bg-[#FAF8F5] rounded-[2px] transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"></span>
-          <span class="absolute bottom-0 right-0 w-5 h-5 bg-nas-sky rounded-[2px] opacity-95 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"></span>
-          <span class="absolute top-1.5 left-1.5 w-3.5 h-3.5 border border-nas-navyDeep/50 rounded-[1px]"></span>
+          <span class="absolute bottom-0 right-0 w-5 h-5 bg-nas-amber rounded-[2px] opacity-95 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5"></span>
+          <span class="absolute top-1.5 left-1.5 w-3.5 h-3.5 border border-nas-obsidian/60 rounded-[1px]"></span>
         </div>
-        <div class="flex flex-col">
-          <span class="text-lg sm:text-[19px] font-extrabold tracking-[0.14em] text-[#FAF8F5] uppercase leading-none">
+        <div class="flex flex-col truncate">
+          <span class="text-sm sm:text-[18px] font-extrabold tracking-[0.13em] text-[#FAF8F5] uppercase leading-none truncate">
             NATIONAL AUTO STORE
           </span>
-          <span class="text-[10px] font-semibold tracking-[0.18em] text-nas-skyLight uppercase mt-1">
-            Mangalwara Bazaar • Pipariya, MP
+          <span class="text-[10px] font-semibold tracking-[0.16em] text-nas-amberLight uppercase mt-1 truncate">
+            Mangalwara Bazaar &bull; Pipariya, MP
           </span>
         </div>
       </a>
 
-      <!-- Center Desktop Nav Links -->
+      <!-- Desktop Center Nav Links with Dropdowns -->
       <div class="hidden lg:flex items-center gap-7">
         <a href="#home" class="nav-link">Home</a>
-        <a href="#footer-contact" class="nav-link">Location</a>
-
-        <!-- Products Dropdown -->
-        <div class="relative dropdown-group py-2">
-          <button type="button" class="nav-link flex items-center gap-1.5 focus:outline-none">
-            <span>Products</span>
-            <svg class="w-3.5 h-3.5 text-stone-400 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div class="dropdown-panel opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full w-64 bg-[#14181D]/95 backdrop-blur-md border border-nas-sky/30 rounded-xl shadow-2xl py-2.5 z-50">
-            <button type="button" onclick="openCategoryDrawer('flour-mills')" class="w-full px-4 py-2.5 text-left text-xs font-medium text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight flex items-center justify-between transition">
-              <span>Flour Mills &amp; Emery Stones</span>
-              <span class="text-nas-sky">→</span>
-            </button>
-            <button type="button" onclick="openCategoryDrawer('oils-lubricants')" class="w-full px-4 py-2.5 text-left text-xs font-medium text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight flex items-center justify-between transition">
-              <span>Industrial Oils &amp; Lubricants</span>
-              <span class="text-nas-sky">→</span>
-            </button>
-            <button type="button" onclick="openCategoryDrawer('machine-bearings')" class="w-full px-4 py-2.5 text-left text-xs font-medium text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight flex items-center justify-between transition">
-              <span>Machine Bearings (NBC)</span>
-              <span class="text-nas-sky">→</span>
-            </button>
-            <button type="button" onclick="openCategoryDrawer('generator-parts')" class="w-full px-4 py-2.5 text-left text-xs font-medium text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight flex items-center justify-between transition">
-              <span>Generator &amp; Diesel Engine Parts</span>
-              <span class="text-nas-sky">→</span>
-            </button>
-            <button type="button" onclick="openCategoryDrawer('nuts-bolts')" class="w-full px-4 py-2.5 text-left text-xs font-medium text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight flex items-center justify-between transition">
-              <span>Nuts, Bolts &amp; Fasteners</span>
-              <span class="text-nas-sky">→</span>
-            </button>
-            <button type="button" onclick="openCategoryDrawer('workshop-tools')" class="w-full px-4 py-2.5 text-left text-xs font-medium text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight flex items-center justify-between transition">
-              <span>Workshop Spanners &amp; Tools</span>
-              <span class="text-nas-sky">→</span>
-            </button>
-          </div>
-        </div>
 
         <!-- Categories Dropdown -->
         <div class="relative dropdown-group py-2">
           <button type="button" class="nav-link flex items-center gap-1.5 focus:outline-none">
             <span>Categories</span>
-            <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div class="dropdown-panel opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full w-60 bg-[#14181D]/95 backdrop-blur-md border border-nas-sky/30 rounded-xl shadow-2xl py-2.5 z-50">
-            <a href="#products-section" onclick="jumpToSlide(0)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight transition">Flour Mills &amp; Emery Stones</a>
-            <a href="#products-section" onclick="jumpToSlide(1)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight transition">Industrial Oils &amp; Lubricants</a>
-            <a href="#products-section" onclick="jumpToSlide(2)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight transition">Machine Bearings</a>
-            <a href="#products-section" onclick="jumpToSlide(3)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight transition">Generator &amp; Engine Parts</a>
-            <a href="#products-section" onclick="jumpToSlide(4)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight transition">Nuts, Bolts &amp; Fasteners</a>
-            <a href="#products-section" onclick="jumpToSlide(5)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-sky/15 hover:text-nas-skyLight transition">Workshop Spanners &amp; Tools</a>
+          <div class="dropdown-panel opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full w-64 bg-[#13161B]/98 backdrop-blur-md border border-nas-amber/30 rounded-xl shadow-2xl py-2 z-50">
+            <a href="#featured-catalog" onclick="selectMainCategory('flour-mills')" class="px-4 py-2.5 text-xs font-medium text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight flex items-center justify-between transition">
+              <span>Flour Mills &amp; Emery Stones</span>
+              <span class="text-nas-amber">→</span>
+            </a>
+            <a href="#featured-catalog" onclick="selectMainCategory('oils-lubricants')" class="px-4 py-2.5 text-xs font-medium text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight flex items-center justify-between transition">
+              <span>Industrial Oils &amp; Lubricants</span>
+              <span class="text-nas-amber">→</span>
+            </a>
+            <a href="#featured-catalog" onclick="selectMainCategory('machine-bearings')" class="px-4 py-2.5 text-xs font-medium text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight flex items-center justify-between transition">
+              <span>Machine Bearings (NBC)</span>
+              <span class="text-nas-amber">→</span>
+            </a>
+            <a href="#featured-catalog" onclick="selectMainCategory('generator-parts')" class="px-4 py-2.5 text-xs font-medium text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight flex items-center justify-between transition">
+              <span>Generator &amp; Diesel Engine Parts</span>
+              <span class="text-nas-amber">→</span>
+            </a>
+            <a href="#featured-catalog" onclick="selectMainCategory('nuts-bolts')" class="px-4 py-2.5 text-xs font-medium text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight flex items-center justify-between transition">
+              <span>Nuts, Bolts &amp; Fasteners</span>
+              <span class="text-nas-amber">→</span>
+            </a>
+            <a href="#featured-catalog" onclick="selectMainCategory('workshop-tools')" class="px-4 py-2.5 text-xs font-medium text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight flex items-center justify-between transition">
+              <span>Workshop Spanners &amp; Tools</span>
+              <span class="text-nas-amber">→</span>
+            </a>
           </div>
         </div>
 
-        <button type="button" onclick="openCategoryDrawer('all')" class="nav-link">Catalog (15)</button>
+        <!-- Featured Spares Dropdown -->
+        <div class="relative dropdown-group py-2">
+          <button type="button" class="nav-link flex items-center gap-1.5 focus:outline-none">
+            <span>Featured Spares</span>
+            <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="dropdown-panel opacity-0 invisible translate-y-2 transition-all duration-200 absolute left-0 top-full w-64 bg-[#13161B]/98 backdrop-blur-md border border-nas-amber/30 rounded-xl shadow-2xl py-2 z-50">
+            <a href="#featured-catalog" onclick="selectMainCategory('all')" class="block px-4 py-2.5 text-xs font-semibold text-nas-amberLight hover:bg-nas-amber/15 transition">All 15 Catalog Items</a>
+            <a href="#products-section" onclick="jumpToSlide(0)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight transition">Chirag, Olva, Laxmi &amp; Choyal Mills</a>
+            <a href="#products-section" onclick="jumpToSlide(1)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight transition">Castrol, Veedol &amp; HP Lubricants</a>
+            <a href="#products-section" onclick="jumpToSlide(2)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight transition">NBC Precision Bearings</a>
+            <a href="#products-section" onclick="jumpToSlide(3)" class="block px-4 py-2 text-xs text-stone-200 hover:bg-nas-amber/15 hover:text-nas-amberLight transition">Bajaj-M Genset &amp; Engine Overhaul</a>
+          </div>
+        </div>
+
+        <a href="#footer-contact" class="nav-link">Location</a>
+        <a href="#footer-contact" class="nav-link">Contact</a>
       </div>
 
-      <!-- Right CTA Button + Direct Call -->
+      <!-- Desktop Right Phone + Molten Amber Contact Button -->
       <div class="hidden lg:flex items-center gap-4">
         <a
           href="tel:+917000131279"
-          class="text-xs font-bold tracking-wider text-stone-300 hover:text-nas-skyLight transition"
+          class="text-xs font-bold tracking-wider text-stone-300 hover:text-nas-amberLight transition flex items-center gap-1.5"
         >
-          +91 7000131279
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>+91 7000131279</span>
+        </a>
+        <button
+          type="button"
+          onclick="openQuoteModal()"
+          class="tap-btn inline-flex items-center justify-center bg-nas-amber hover:bg-nas-amberLight text-[#0B0D0F] text-xs font-extrabold uppercase tracking-wider px-5 py-3 rounded-[5px] shadow-lg shadow-amber-950/50 transition-all"
+        >
+          Contact Us
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger Button -->
+      <button
+        type="button"
+        onclick="toggleMobileMenu()"
+        class="tap-btn lg:hidden px-3.5 py-2.5 rounded-lg border border-white/15 text-white hover:border-nas-amber/60 focus:outline-none"
+        aria-label="Toggle Menu"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="hidden lg:hidden bg-[#13161B] border-t border-white/10 px-6 py-4 space-y-1.5">
+      <a href="#home" onclick="toggleMobileMenu()" class="tap-btn flex items-center text-sm font-semibold text-white hover:text-nas-amber">Home</a>
+      <a href="#products-section" onclick="toggleMobileMenu()" class="tap-btn flex items-center text-sm font-medium text-stone-300 hover:text-nas-amber">Product Sectors</a>
+      <a href="#featured-catalog" onclick="toggleMobileMenu()" class="tap-btn flex items-center text-sm font-medium text-stone-300 hover:text-nas-amber">All 15 Featured Spares</a>
+      <a href="#footer-contact" onclick="toggleMobileMenu()" class="tap-btn flex items-center text-sm font-medium text-stone-300 hover:text-nas-amber">Location &amp; MP Map</a>
+      <div class="pt-2 flex flex-wrap gap-2.5">
+        <a href="tel:+917000131279" class="tap-btn flex-1 inline-flex items-center justify-center border border-nas-amber/40 text-nas-amberLight text-xs font-bold px-4 py-3 rounded-[5px]">
+          Call: +91 7000131279
         </a>
         <a
-          href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20I%20would%20like%20to%20enquire%20about%20industrial%20oils%2C%20bearings%2C%20flour%20mill%20or%20machine%20spares."
+          href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20(Mangalwara%20Bazaar%2C%20Pipariya)%2C%20I%20would%20like%20to%20enquire%20about%20products."
           target="_blank"
           rel="noopener noreferrer"
-          class="bg-nas-sky hover:bg-nas-skyLight text-[#0B0D0F] text-xs font-bold tracking-wide px-5 py-3 rounded-[3px] shadow-lg shadow-amber-950/50 transition-all duration-250 hover:-translate-y-0.5"
+          class="tap-btn flex-1 inline-flex items-center justify-center bg-nas-amber text-[#0B0D0F] text-xs font-extrabold px-4 py-3 rounded-[5px]"
         >
           WhatsApp Enquiry
         </a>
       </div>
-
-      <!-- Mobile Hamburger Button -->
-      <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg border border-white/15 text-white hover:border-nas-sky/60 focus:outline-none" aria-label="Toggle Menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </nav>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileNav" class="hidden lg:hidden bg-[#14181D] border-t border-b border-white/10 px-6 py-5 space-y-3 relative z-30">
-      <a href="#home" onclick="toggleMobileMenu()" class="block text-sm font-medium text-white hover:text-nas-sky">Home</a>
-      <a href="#products-section" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-300 hover:text-nas-sky">Our Products</a>
-      <button type="button" onclick="toggleMobileMenu(); openCategoryDrawer('all')" class="block text-sm font-medium text-stone-300 hover:text-nas-sky">Full 15-Product Catalog</button>
-      <button type="button" onclick="toggleMobileMenu(); openCategoryDrawer('photo-guide')" class="block text-sm font-medium text-stone-300 hover:text-nas-sky">Photo Filenames Guide</button>
-      <a href="#footer-contact" onclick="toggleMobileMenu()" class="block text-sm font-medium text-stone-300 hover:text-nas-sky">Mangalwara Bazaar, Pipariya</a>
-      <a href="tel:+917000131279" class="block text-sm font-semibold text-nas-skyLight">Call: +91 7000131279</a>
     </div>
+  </nav>
 
-    <!-- Main Hero Split Content -->
-    <div class="relative z-20 max-w-[1280px] mx-auto px-6 lg:px-12 pt-8 pb-24 lg:pt-12 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  <!-- HERO SECTION WITH CENTERED ROUNDED ALABASTER BOTTOM ARCH -->
+  <header id="home" class="relative hero-obsidian-bg text-white overflow-hidden">
+    <!-- Subtle Blueprint Dot Matrix -->
+    <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: radial-gradient(rgba(251,191,36,0.34) 1px, transparent 1px); background-size: 34px 34px;"></div>
 
-      <!-- Left Column: Pipariya Industrial Headline -->
+    <div class="relative z-20 max-w-[1280px] mx-auto px-6 lg:px-12 pt-10 pb-24 lg:pt-14 lg:pb-28 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+      <!-- Left Hero Copy -->
       <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-nas-skyLight">
-          <span class="w-2 h-2 rounded-full bg-nas-sky"></span>
-          <span>MANGALWARA BAZAAR • PIPARIYA, MP</span>
+        <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-nas-amberLight bg-white/5 border border-nas-amber/25 px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-nas-amber"></span>
+          <span>MANGALWARA BAZAAR &bull; PIPARIYA, MP 461775</span>
         </div>
 
-        <h1 class="text-3xl sm:text-5xl lg:text-[48px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#FAF8F5]">
-          Supplier of <span class="text-nas-skyLight">industrial oil, bearings, flour mill,</span> and <span class="text-nas-sky">machines spares</span> in Pipariya.
+        <h1 class="text-3xl sm:text-5xl lg:text-[46px] font-extrabold leading-[1.14] tracking-[-0.02em] text-[#FAF8F5]">
+          Supplier of <span class="text-nas-amberLight">Industrial Oil, Bearings, Flour Mill,</span> and <span class="text-nas-amber">Machines Spares</span> in Pipariya
         </h1>
 
-        <div class="w-10 h-[2.5px] bg-nas-sky rounded-full"></div>
+        <div class="w-12 h-[3px] bg-nas-amber rounded-full"></div>
 
-        <p class="text-sm sm:text-[15px] leading-[1.7] text-stone-300 max-w-lg">
-          Authorized stockist and wholesale supplier for Chirag, Olva, Laxmi &amp; Choyal flour mills, Castrol, Veedol &amp; HP lubricants, NBC bearings, diesel generator engine kits, and high-tensile fasteners.
+        <p class="text-sm sm:text-[15px] leading-[1.72] text-stone-300 max-w-xl">
+          Your trusted wholesale and retail destination for genuine <strong class="text-white font-semibold">Castrol, Veedol &amp; HP lubricants</strong>, <strong class="text-white font-semibold">NBC precision bearings</strong>, commercial &amp; domestic <strong class="text-white font-semibold">flour mills and emery stones</strong>, <strong class="text-white font-semibold">diesel generator sets &amp; engine overhaul kits</strong>, high-tensile fasteners, and workshop tools.
         </p>
 
-        <div class="pt-1 flex flex-wrap items-center gap-3.5">
-          <button
-            type="button"
-            onclick="openCategoryDrawer('all')"
-            class="bg-nas-sky hover:bg-nas-skyLight text-[#0B0D0F] text-xs font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-[3px] shadow-lg transition-all hover:-translate-y-0.5"
-          >
-            Browse 15 Catalog Items →
-          </button>
+        <!-- 1-Tap Mobile-Friendly Hero CTA Buttons -->
+        <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
           <a
-            href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20I%20want%20to%20enquire%20about%20machine%20parts%20%2F%20oil%20%2F%20bearings."
+            href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20(Mangalwara%20Bazaar%2C%20Pipariya)%2C%20I%20want%20to%20enquire%20about%20industrial%20oil%2C%20bearings%2C%20flour%20mill%20or%20machine%20spares."
             target="_blank"
             rel="noopener noreferrer"
-            class="border border-stone-600 hover:border-nas-sky text-[#FAF8F5] hover:text-nas-skyLight text-xs font-bold uppercase tracking-wider px-5 py-3.5 rounded-[3px] transition"
+            class="tap-btn inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#15803D] text-white text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-[5px] shadow-xl transition"
           >
-            WhatsApp: 7000131279
+            <svg class="w-4 h-4 fill-current flex-shrink-0" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 005.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+            <span>Enquire on WhatsApp (7000131279)</span>
+          </a>
+
+          <a
+            href="#featured-catalog"
+            class="tap-btn inline-flex items-center justify-center bg-nas-amber hover:bg-nas-amberLight active:bg-nas-amberLight text-[#0B0D0F] text-xs sm:text-sm font-extrabold uppercase tracking-wider px-6 py-3.5 rounded-[5px] shadow-lg transition"
+          >
+            Explore All 15 Products →
           </a>
         </div>
       </div>
 
-      <!-- Right Column: Custom Technical Emblem (Industrial Oil, Bearings, Flour Mill Stone, Gears & Bolts) -->
+      <!-- Right Hero Technical Vector Emblem: Oil Drum + Lubricant Stream, Precision Bearing, Flour Mill Disc, Gears & Hex Bolts -->
       <div class="lg:col-span-6 relative flex items-center justify-center">
-        <div class="relative w-full max-w-[540px] hero-wireframe-glow">
+        <div class="relative w-full max-w-[540px] hero-emblem-glow pointer-events-none">
           <svg viewBox="0 0 620 500" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
             <defs>
               <radialGradient id="amberCoreGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.34" />
-                <stop offset="65%" stop-color="#B45309" stop-opacity="0.12" />
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.36" />
+                <stop offset="62%" stop-color="#D97706" stop-opacity="0.12" />
                 <stop offset="100%" stop-color="#0B0D0F" stop-opacity="0" />
               </radialGradient>
-              <linearGradient id="goldMetalStroke" x1="120" y1="60" x2="520" y2="440" gradientUnits="userSpaceOnUse">
+              <linearGradient id="goldMetalStroke" x1="110" y1="50" x2="530" y2="450" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FDE68A" />
                 <stop offset="50%" stop-color="#F59E0B" />
                 <stop offset="100%" stop-color="#B45309" />
               </linearGradient>
-              <linearGradient id="oilDropFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#D97706" stop-opacity="0.85" />
+              <linearGradient id="oilStreamGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#D97706" stop-opacity="0.88" />
               </linearGradient>
             </defs>
 
-            <!-- Ambient Radial Aura -->
-            <circle cx="325" cy="245" r="235" fill="url(#amberCoreGlow)" />
+            <!-- Ambient Outer Technical Rings -->
+            <circle cx="315" cy="245" r="236" fill="url(#amberCoreGlow)" />
+            <circle cx="315" cy="245" r="208" stroke="#F59E0B" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 8" />
+            <circle cx="315" cy="245" r="184" stroke="#FDE68A" stroke-opacity="0.14" stroke-width="1" />
 
-            <!-- Outer Precision Calibration Rings -->
-            <circle cx="325" cy="245" r="205" stroke="#F59E0B" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 8" />
-            <circle cx="325" cy="245" r="182" stroke="#FDE68A" stroke-opacity="0.16" stroke-width="1" />
-
-            <!-- TOP-RIGHT: HEAVY-DUTY MULTI-BALL INDUSTRIAL BEARING -->
-            <g transform="translate(335, 165)">
-              <circle cx="0" cy="0" r="88" fill="#12161B" fill-opacity="0.88" stroke="url(#goldMetalStroke)" stroke-width="4" />
+            <!-- 1. MULTI-BALL PRECISION BEARING (Top-Right Focal Assembly) -->
+            <g transform="translate(362, 162)">
+              <circle cx="0" cy="0" r="88" fill="#13161B" fill-opacity="0.9" stroke="url(#goldMetalStroke)" stroke-width="4" />
               <circle cx="0" cy="0" r="74" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="1.5" />
               <circle cx="0" cy="0" r="46" fill="#0B0D0F" stroke="url(#goldMetalStroke)" stroke-width="4" />
-              <circle cx="0" cy="0" r="34" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1.5" stroke-dasharray="4 4" />
-              <circle cx="0" cy="-60" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="42.4" cy="-42.4" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="60" cy="0" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="42.4" cy="42.4" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="0" cy="60" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="-42.4" cy="42.4" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="-60" cy="0" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
-              <circle cx="-42.4" cy="-42.4" r="10.5" fill="#1C2128" stroke="#FDE68A" stroke-width="2" />
+              <circle cx="0" cy="0" r="34" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
+              <!-- 8 Steel Bearing Balls -->
+              <circle cx="0" cy="-60" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="42.4" cy="-42.4" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="60" cy="0" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="42.4" cy="42.4" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="0" cy="60" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="-42.4" cy="42.4" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="-60" cy="0" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
+              <circle cx="-42.4" cy="-42.4" r="10.5" fill="#1E242B" stroke="#FDE68A" stroke-width="2.2" />
             </g>
 
-            <!-- LEFT: INDUSTRIAL OIL DRUM & POURING GOLDEN LUBRICANT -->
-            <g transform="translate(135, 130)">
-              <rect x="10" y="24" width="106" height="148" rx="10" fill="#14181D" fill-opacity="0.92" stroke="url(#goldMetalStroke)" stroke-width="2.5" />
+            <!-- 2. INDUSTRIAL OIL DRUM & POURING GOLDEN LUBRICANT STREAM (Top-Left) -->
+            <g transform="translate(116, 114)">
+              <rect x="10" y="24" width="106" height="148" rx="10" fill="#13161B" fill-opacity="0.94" stroke="url(#goldMetalStroke)" stroke-width="2.5" />
               <line x1="10" y1="62" x2="116" y2="62" stroke="#F59E0B" stroke-width="2.5" />
               <line x1="10" y1="102" x2="116" y2="102" stroke="#F59E0B" stroke-width="2.5" />
               <line x1="10" y1="142" x2="116" y2="142" stroke="#F59E0B" stroke-width="2.5" />
-              <rect x="28" y="14" width="22" height="10" rx="2" fill="#F59E0B" />
-              <path d="M63 72 C63 72 82 95 82 108 A19 19 0 1 1 44 108 C44 95 63 72 63 72 Z" fill="url(#oilDropFill)" stroke="#FDE68A" stroke-width="1.5" />
+              <!-- Spout & Golden Oil Stream -->
+              <rect x="82" y="12" width="22" height="12" rx="2" fill="#F59E0B" />
+              <path d="M104 18 C134 18, 152 38, 156 76" stroke="url(#oilStreamGrad)" stroke-width="5" stroke-linecap="round" />
+              <path d="M156 82 C156 82 167 96 167 104 A11 11 0 1 1 145 104 C145 96 156 82 156 82 Z" fill="url(#oilStreamGrad)" stroke="#FDE68A" stroke-width="1.2" />
+              <!-- Center Drum Emblem -->
+              <path d="M63 72 C63 72 82 95 82 108 A19 19 0 1 1 44 108 C44 95 63 72 63 72 Z" fill="url(#oilStreamGrad)" stroke="#FDE68A" stroke-width="1.5" />
             </g>
 
-            <!-- BOTTOM-LEFT: FLOUR MILL GRINDING EMERY STONE DISC & HOPPER -->
-            <g transform="translate(215, 335)">
+            <!-- 3. FLOUR MILL EMERY STONE DISC & HOPPER (Bottom-Left) -->
+            <g transform="translate(205, 344)">
               <circle cx="0" cy="0" r="68" fill="#161B22" fill-opacity="0.95" stroke="url(#goldMetalStroke)" stroke-width="3" />
-              <circle cx="0" cy="0" r="56" stroke="#F59E0B" stroke-width="8" stroke-dasharray="14 8" stroke-opacity="0.65" />
+              <circle cx="0" cy="0" r="54" stroke="#F59E0B" stroke-width="8" stroke-dasharray="14 8" stroke-opacity="0.68" />
               <circle cx="0" cy="0" r="22" fill="#0B0D0F" stroke="#FDE68A" stroke-width="2.5" />
-              <polygon points="-24,-84 24,-84 14,-68 -14,-68" fill="#1C2128" stroke="#FBBF24" stroke-width="2" />
+              <!-- Hopper Funnel -->
+              <polygon points="-26,-86 26,-86 15,-68 -15,-68" fill="#1E242B" stroke="#FBBF24" stroke-width="2" />
             </g>
 
-            <!-- BOTTOM-RIGHT: MESHING MACHINE DRIVE GEAR -->
-            <g transform="translate(385, 325)">
-              <circle cx="0" cy="0" r="54" fill="#14181D" stroke="url(#goldMetalStroke)" stroke-width="3" />
-              <circle cx="0" cy="0" r="62" stroke="#FBBF24" stroke-width="9" stroke-dasharray="11 11" />
+            <!-- 4. MESHING MACHINE SPUR GEAR (Bottom-Right) -->
+            <g transform="translate(382, 336)">
+              <circle cx="0" cy="0" r="56" fill="#13161B" fill-opacity="0.95" stroke="url(#goldMetalStroke)" stroke-width="3" />
+              <circle cx="0" cy="0" r="64" stroke="#FBBF24" stroke-width="8" stroke-dasharray="10 11" stroke-opacity="0.78" />
               <circle cx="0" cy="0" r="24" fill="#0B0D0F" stroke="#F59E0B" stroke-width="2.5" />
-              <line x1="-24" y1="0" x2="24" y2="0" stroke="#FDE68A" stroke-width="2" />
-              <line x1="0" y1="-24" x2="0" y2="24" stroke="#FDE68A" stroke-width="2" />
+              <line x1="-24" y1="0" x2="24" y2="0" stroke="#FDE68A" stroke-width="1.5" />
+              <line x1="0" y1="-24" x2="0" y2="24" stroke="#FDE68A" stroke-width="1.5" />
             </g>
 
-            <!-- TOP-LEFT & RIGHT: PRECISION HEX NUTS & INDUSTRIAL BOLTS -->
-            <g transform="translate(245, 92)">
-              <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="#14181D" stroke="#FDE68A" stroke-width="2.2" />
-              <circle cx="0" cy="0" r="9" fill="#0B0D0F" stroke="#F59E0B" stroke-width="2" />
+            <!-- 5. HIGH-TENSILE HEX NUT & BOLT ASSEMBLY (Right Edge) -->
+            <g transform="translate(492, 262)">
+              <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="#13161B" stroke="#FDE68A" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="11" fill="#0B0D0F" stroke="#F59E0B" stroke-width="2" />
+              <!-- Threaded Bolt Shaft Below -->
+              <rect x="-8" y="36" width="16" height="46" rx="2" fill="#1E242B" stroke="#F59E0B" stroke-width="2" />
+              <line x1="-8" y1="46" x2="8" y2="46" stroke="#FDE68A" stroke-width="1.4" />
+              <line x1="-8" y1="56" x2="8" y2="56" stroke="#FDE68A" stroke-width="1.4" />
+              <line x1="-8" y1="66" x2="8" y2="66" stroke="#FDE68A" stroke-width="1.4" />
+              <line x1="-8" y1="76" x2="8" y2="76" stroke="#FDE68A" stroke-width="1.4" />
             </g>
-            <g transform="translate(475, 255)">
-              <polygon points="0,-22 19,-11 19,11 0,22 -19,11 -19,-11" fill="#14181D" stroke="#FDE68A" stroke-width="2.2" />
-              <circle cx="0" cy="0" r="8" fill="#0B0D0F" stroke="#F59E0B" stroke-width="2" />
-            </g>
-
-            <!-- Technical Circuit Connector Lines -->
-            <path d="M241 215 H247 M215 267 V245 L247 215" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 4" />
-            <path d="M360 253 L375 271" stroke="#FBBF24" stroke-opacity="0.55" stroke-width="2" />
           </svg>
         </div>
       </div>
     </div>
 
-    <!-- Centered Rounded Warm Alabaster Bottom Arch Tab -->
+    <!-- Centered Rounded Warm Stone/Alabaster Bottom Arch Tab -->
     <div class="relative z-20 w-full flex justify-center">
-      <div class="w-[82%] max-w-[940px] h-8 sm:h-10 bg-nas-stoneBg rounded-t-[28px] shadow-[0_-8px_24px_rgba(0,0,0,0.22)]"></div>
+      <div class="w-[88%] sm:w-[76%] max-w-[980px] h-7 sm:h-9 bg-nas-stone rounded-t-[26px] shadow-[0_-8px_24px_rgba(0,0,0,0.32)]"></div>
     </div>
   </header>
 
 
   <!-- ===================================================================== -->
-  <!-- SECTION 2: OUR PRODUCTS (CAROUSEL WITH PROGRESS BAR)                  -->
+  <!-- SECTION 2: "OUR PRODUCTS" SECTOR CAROUSEL (WARM STONE CANVAS)         -->
   <!-- ===================================================================== -->
-  <section id="products-section" class="bg-nas-stoneBg pt-4 pb-24 sm:pb-32 overflow-hidden">
+  <section id="products-section" class="bg-nas-stone pt-4 pb-16 sm:pt-6 sm:pb-20 overflow-hidden">
 
-    <!-- Top Thin Horizontal Progress Bar Track -->
-    <div class="max-w-[1280px] mx-auto px-6 lg:px-12 mb-12">
-      <div class="w-full h-[2px] bg-nas-stoneBorder relative overflow-hidden rounded-full">
-        <div id="carouselProgressBar" class="h-full bg-nas-sky transition-all duration-500 ease-out" style="width: 34%;"></div>
+    <!-- Dynamic Top Progress Indicator Track -->
+    <div class="max-w-[1280px] mx-auto px-6 lg:px-12 mb-10">
+      <div class="w-full h-[3px] bg-nas-stoneBorder rounded-full overflow-hidden">
+        <div id="carouselProgressBar" class="h-full bg-nas-amber transition-all duration-500 ease-out rounded-full" style="width: 33%;"></div>
       </div>
     </div>
 
-    <!-- Left-Aligned Two-Tone Section Heading -->
+    <!-- Section Header -->
     <div class="max-w-[1280px] mx-auto px-6 lg:px-12 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
-        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] text-nas-navy leading-tight">
-          Our <span class="text-nas-steel">Products</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.02em] text-nas-charcoal">
+          Our <span class="text-nas-amberDark">Products</span>
         </h2>
-        <p class="text-sm sm:text-[15px] text-stone-600 mt-2.5 max-w-xl">
-          From heavy-duty lubricants and NBC bearings to flour mills, generator engine kits, and workshop tools.
+        <p class="mt-2.5 text-sm sm:text-[15px] text-stone-600 max-w-2xl">
+          Complete range of industrial lubricants, precision bearings, commercial &amp; domestic flour mills, generator spares, fasteners, and workshop tools in Pipariya.
         </p>
       </div>
-
-      <!-- Quick Action Pills for Full 15-Product Catalog & Photo Filenames Guide -->
-      <div class="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
-        <button
-          type="button"
-          onclick="openCategoryDrawer('all')"
-          class="inline-flex items-center gap-2 text-xs font-semibold text-nas-navy bg-nas-stoneCard hover:bg-nas-sky hover:text-[#0B0D0F] border border-nas-stoneBorder px-4 py-2.5 rounded-full transition-all duration-250"
-        >
-          <span class="w-2 h-2 rounded-full bg-nas-sky"></span>
-          <span>Browse All 15 Products</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="openCategoryDrawer('photo-guide')"
-          class="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700 bg-white hover:bg-nas-navy hover:text-[#FAF8F5] border border-nas-stoneBorder px-3.5 py-2.5 rounded-full transition-all duration-250"
-        >
-          <span>Photo Filenames Guide</span>
-        </button>
+      <div class="text-xs font-bold uppercase tracking-wider text-nas-bronze">
+        Tap any sector card to filter catalog ↓
       </div>
     </div>
 
-    <!-- Full-Bleed Horizontal Carousel Container -->
-    <div class="relative w-full">
-      <!-- Left Frosted Circular Control Button -->
+    <!-- Full-Bleed Carousel Track with Frosted Glass Navigation Arrows -->
+    <div
+      class="relative w-full"
+      onmouseenter="pauseCarouselAuto()"
+      onmouseleave="resumeCarouselAuto()"
+      ontouchstart="pauseCarouselAuto()"
+      ontouchend="resumeCarouselAuto()"
+    >
       <button
         type="button"
         onclick="slideCarousel(-1)"
-        aria-label="Previous Product Category"
-        class="carousel-arrow-btn absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-20"
+        aria-label="Previous Product Sector"
+        class="carousel-arrow-btn absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-20"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
         </svg>
       </button>
 
-      <!-- Right Frosted Circular Control Button -->
       <button
         type="button"
         onclick="slideCarousel(1)"
-        aria-label="Next Product Category"
-        class="carousel-arrow-btn absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-20"
+        aria-label="Next Product Sector"
+        class="carousel-arrow-btn absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-20"
       >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
         </svg>
       </button>
 
-      <!-- Sliding Cards Track -->
-      <div id="carouselTrack" class="flex gap-6 px-6 sm:px-12 transition-transform duration-500 ease-out will-change-transform">
-        <!-- Populated dynamically via JS -->
+      <div class="overflow-hidden py-3">
+        <div id="carouselTrack" class="flex gap-6 transition-transform duration-500 ease-out px-6 lg:px-12">
+          <!-- Populated dynamically via JS -->
+        </div>
       </div>
     </div>
   </section>
 
 
   <!-- ===================================================================== -->
-  <!-- SECTION 2B: FEATURED PRODUCTS & SPARE PARTS SHOWCASE (ALL 15 ITEMS)   -->
+  <!-- SECTION 3: FEATURED PRODUCTS & SPARE PARTS (ALL 15 ITEMS)             -->
   <!-- ===================================================================== -->
-  <section id="featured-catalog" class="bg-nas-stoneBg pb-24 sm:pb-32 border-t border-nas-stoneBorder/80 pt-16 sm:pt-20">
+  <section id="featured-catalog" class="bg-nas-stone pb-24 pt-6 border-t border-nas-stoneBorder/80">
     <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
 
-      <!-- Section Heading + Bulk Photo Preview Loader -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-nas-steel">
-            COMPLETE INVENTORY • PIPARIYA STORE
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-nas-navy mt-1.5">
-            Featured <span class="text-nas-steel">Products &amp; Spares</span>
+          <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-nas-amberDark">READY STOCK AT MANGALWARA BAZAAR, PIPARIYA</span>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.02em] text-nas-charcoal mt-1">
+            Featured Products &amp; <span class="text-nas-amberDark">Spare Parts</span>
           </h2>
-          <p class="text-sm text-stone-600 mt-2 max-w-2xl">
-            All 15 products are wired to <code class="px-1.5 py-0.5 rounded bg-nas-stoneCard font-mono text-xs text-nas-navy">images/</code> for hosting. You can also click <strong>Load Photo</strong> on any card (or select all 15 photos at once) to preview your images immediately.
+          <p class="mt-2 text-sm text-stone-600 max-w-2xl">
+            Tap any product photo to zoom in for full inspection, or tap <strong class="text-nas-charcoal">Enquire on WhatsApp</strong> for instant rate &amp; stock confirmation.
           </p>
         </div>
 
-        <!-- Bulk Local Photo Loader Button (Uses URL.createObjectURL, zero upload needed) -->
-        <div class="flex flex-wrap items-center gap-3 self-start lg:self-auto">
-          <label class="cursor-pointer inline-flex items-center gap-2 bg-nas-navy hover:bg-nas-steel text-[#FAF8F5] text-xs font-bold px-4 py-3 rounded-[4px] shadow transition">
-            <span>📷 Load Your 15 Photos to Preview</span>
-            <input type="file" accept="image/*" multiple onchange="previewBulkLocalImages(event)" class="hidden" />
-          </label>
-          <button
-            type="button"
-            onclick="openCategoryDrawer('photo-guide')"
-            class="inline-flex items-center gap-1.5 bg-white hover:bg-nas-stoneCard text-nas-navy border border-nas-stoneBorder text-xs font-semibold px-4 py-3 rounded-[4px] transition"
-          >
-            <span>View 15 Filenames</span>
-          </button>
-        </div>
+        <a
+          href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20please%20share%20your%20latest%20wholesale%20%26%20retail%20price%20list."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tap-btn inline-flex items-center justify-center gap-2 bg-nas-charcoal hover:bg-nas-slate text-[#FAF8F5] text-xs font-bold px-5 py-3 rounded-[5px] shadow-sm transition self-start md:self-auto"
+        >
+          <span>Request Bulk Rate List (7000131279)</span>
+          <span class="text-nas-amberLight">→</span>
+        </a>
       </div>
 
-      <!-- Category Filter Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6">
-        <button type="button" onclick="renderMainProductGrid('all')" data-main-tab="all" class="main-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-nas-navy text-white whitespace-nowrap transition">All Products (15)</button>
-        <button type="button" onclick="renderMainProductGrid('flour-mills')" data-main-tab="flour-mills" class="main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Flour Mills &amp; Stones (6)</button>
-        <button type="button" onclick="renderMainProductGrid('oils-lubricants')" data-main-tab="oils-lubricants" class="main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Oils &amp; Lubricants (3)</button>
-        <button type="button" onclick="renderMainProductGrid('machine-bearings')" data-main-tab="machine-bearings" class="main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Machine Bearings (1)</button>
-        <button type="button" onclick="renderMainProductGrid('generator-parts')" data-main-tab="generator-parts" class="main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Generator &amp; Engine (3)</button>
-        <button type="button" onclick="renderMainProductGrid('nuts-bolts')" data-main-tab="nuts-bolts" class="main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Nuts &amp; Bolts (1)</button>
-        <button type="button" onclick="renderMainProductGrid('workshop-tools')" data-main-tab="workshop-tools" class="main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Spanners &amp; Tools (1)</button>
+      <!-- Continuous Sideways Auto-Scrolling Sub-Category Filter Pill Bar -->
+      <div
+        id="subCategoryScroller"
+        onmouseenter="pauseSubCatScroll()"
+        onmouseleave="resumeSubCatScroll()"
+        ontouchstart="pauseSubCatScroll()"
+        ontouchend="resumeSubCatScroll()"
+        class="flex items-center gap-2.5 overflow-x-auto no-scrollbar py-2 mb-8"
+      >
+        <button type="button" onclick="selectMainCategory('all', this)" data-main-tab="all" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-nas-charcoal text-white whitespace-nowrap shadow-xs transition">
+          All 15 Items
+        </button>
+        <button type="button" onclick="selectMainCategory('flour-mills', this)" data-main-tab="flour-mills" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition">
+          Flour Mills &amp; Emery Stones (6)
+        </button>
+        <button type="button" onclick="selectMainCategory('oils-lubricants', this)" data-main-tab="oils-lubricants" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition">
+          Industrial Oils &amp; Lubricants (3)
+        </button>
+        <button type="button" onclick="selectMainCategory('machine-bearings', this)" data-main-tab="machine-bearings" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition">
+          Machine Bearings (NBC)
+        </button>
+        <button type="button" onclick="selectMainCategory('generator-parts', this)" data-main-tab="generator-parts" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition">
+          Generator &amp; Diesel Engine Parts (3)
+        </button>
+        <button type="button" onclick="selectMainCategory('nuts-bolts', this)" data-main-tab="nuts-bolts" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition">
+          Nuts, Bolts &amp; Fasteners
+        </button>
+        <button type="button" onclick="selectMainCategory('workshop-tools', this)" data-main-tab="workshop-tools" class="tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition">
+          Workshop Spanners &amp; Hand Tools
+        </button>
       </div>
 
-      <!-- 15-Product Responsive Grid -->
+      <!-- Responsive Product Grid (All 15 Products) -->
       <div id="mainProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Populated dynamically via JS -->
       </div>
@@ -583,192 +645,456 @@
 
 
   <!-- ===================================================================== -->
-  <!-- SECTION 3: CONTACT CTA & DARK OBSIDIAN FOOTER WITH PIPARIYA MAP       -->
+  <!-- SECTION 4: TOP-RIGHT NOTCH OBSIDIAN FOOTER & REALISTIC INTERACTIVE MAP -->
   <!-- ===================================================================== -->
-  <footer id="footer-contact" class="relative footer-obsidian-bg text-white pt-16 sm:pt-20 pb-14">
+  <footer id="footer-contact" class="relative footer-obsidian-bg text-white pt-16 pb-14">
 
-    <!-- Top-Right Curved Warm Alabaster Notch Cutout -->
-    <div class="pointer-events-none absolute top-0 right-0 w-36 sm:w-56 h-8 sm:h-11 bg-nas-stoneBg rounded-bl-[32px]"></div>
+    <!-- Top-Right Curved Warm Stone Notch Cutout -->
+    <div class="pointer-events-none absolute top-0 right-0 w-[34%] sm:w-[22%] max-w-[290px] h-7 sm:h-9 bg-nas-stone rounded-bl-[28px]"></div>
 
     <div class="max-w-[1280px] mx-auto px-6 lg:px-12">
 
-      <!-- Top CTA Row -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-12 border-b border-white/15">
+      <!-- Top "Contact Us" Banner Row -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-12 border-b border-white/10">
         <div>
-          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.02em] text-[#FAF8F5]">
-            Contact <span class="text-nas-skyLight">Us</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-[-0.02em] text-[#FAF8F5]">
+            Contact <span class="text-nas-amberLight">Us</span>
           </h2>
-          <p class="text-sm sm:text-[15px] text-stone-300 mt-2">
-            Visit us at Mangalwara Bazaar, Pipariya, MP or call / WhatsApp <span class="text-nas-skyLight font-semibold">7000131279</span> for parts &amp; bulk supply.
+          <p class="mt-2.5 text-sm sm:text-[15px] text-stone-300">
+            Visit our store at Mangalwara Bazaar, Pipariya, MP or message us directly on WhatsApp for parts &amp; bulk supply.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-3 self-start sm:self-auto">
           <a
-            href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20I%20would%20like%20to%20enquire%20about%20spare%20parts%20%2F%20oil%20%2F%20bearings."
+            href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20(Mangalwara%20Bazaar%2C%20Pipariya)%2C%20I%20would%20like%20to%20enquire%20about%20products."
             target="_blank"
             rel="noopener noreferrer"
-            class="bg-nas-sky hover:bg-nas-skyLight text-[#0B0D0F] text-xs font-extrabold px-6 py-3.5 rounded-[3px] shadow-md transition-all duration-250 hover:-translate-y-0.5"
+            class="tap-btn inline-flex items-center justify-center bg-[#16A34A] hover:bg-[#15803D] active:bg-[#15803D] text-white text-xs sm:text-sm font-extrabold px-6 py-3.5 rounded-[5px] shadow-lg transition"
           >
-            WhatsApp Enquiry
+            WhatsApp: 7000131279
           </a>
           <button
             type="button"
             onclick="openQuoteModal()"
-            class="bg-[#FAF8F5] hover:bg-amber-50 text-nas-navy text-xs font-bold px-6 py-3.5 rounded-[3px] shadow-md transition-all duration-250 hover:-translate-y-0.5"
+            class="tap-btn inline-flex items-center justify-center bg-[#FAF8F5] hover:bg-nas-amberLight text-nas-obsidian text-xs sm:text-sm font-extrabold px-6 py-3.5 rounded-[5px] shadow-lg transition"
           >
             Get in Touch
           </button>
         </div>
       </div>
 
-      <!-- Lower Footer Grid -->
-      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Lower Footer Columns: Store Details + Realistic Interactive MP & Street Map -->
+      <div class="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
 
-        <!-- Left Column: Brand, Address, Phone & Explore Links -->
-        <div class="lg:col-span-5 space-y-7">
-          <!-- Brand Logo -->
-          <div class="flex items-center gap-3.5">
-            <div class="relative w-8 h-8 flex-shrink-0">
-              <span class="absolute top-0 left-0 w-5 h-5 bg-[#FAF8F5] rounded-[2px]"></span>
-              <span class="absolute bottom-0 right-0 w-5 h-5 bg-nas-sky rounded-[2px]"></span>
-            </div>
-            <span class="text-lg font-extrabold tracking-[0.14em] text-[#FAF8F5] uppercase">
-              NATIONAL AUTO STORE
-            </span>
+        <!-- Left Column: Brand Identity, Mangalwara Bazaar Address & Explore Links -->
+        <div class="lg:col-span-5 space-y-8">
+          <div class="space-y-3.5">
+            <a href="#home" class="inline-flex items-center gap-3.5">
+              <div class="relative w-7 h-7 flex-shrink-0">
+                <span class="absolute top-0 left-0 w-4 h-4 bg-[#FAF8F5] rounded-[2px]"></span>
+                <span class="absolute bottom-0 right-0 w-4 h-4 bg-nas-amber rounded-[2px] opacity-95"></span>
+              </div>
+              <span class="text-base sm:text-[18px] font-extrabold tracking-[0.14em] text-[#FAF8F5] uppercase">
+                NATIONAL AUTO STORE
+              </span>
+            </a>
+            <p class="text-sm leading-relaxed text-stone-300 max-w-sm">
+              Trusted supplier of industrial oils, grease, NBC bearings, flour mills, emery stones, diesel generator parts, and hardware across Pipariya and Narmadapuram district.
+            </p>
           </div>
 
-          <p class="text-base sm:text-lg font-semibold leading-snug text-[#FAF8F5] max-w-xs">
-            Your trusted supplier for industrial oil, bearings, flour mills &amp; machine spares.
-          </p>
-
-          <!-- Store Address & Phone -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Address, Phone & Direct WhatsApp -->
+          <div class="space-y-4">
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-sky mb-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-amber mb-1">
                 SHOP ADDRESS
               </div>
-              <p class="text-sm font-medium text-stone-200 leading-relaxed">
-                Mangalwara Bazaar,<br />
-                Pipariya, Madhya Pradesh (MP)
+              <p class="text-sm font-semibold text-[#FAF8F5]">
+                Mangalwara Bazaar, Pipariya, Dist. Narmadapuram, MP 461775
               </p>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-sky mb-1.5">
-                PHONE &amp; WHATSAPP
-              </div>
-              <a href="tel:+917000131279" class="block text-sm font-bold text-[#FAF8F5] hover:text-nas-skyLight transition">
-                +91 7000131279
-              </a>
               <a
-                href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20I%20have%20an%20enquiry."
+                href="https://www.google.com/maps/place/National+Auto+Stores/@22.7573748,78.3551505,18z/data=!4m6!3m5!1s0x397e43c7f590354b:0xff0b409a40a5534e!8m2!3d22.7573948!4d78.3552633!16s%2Fg%2F11v0rj1vb8?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-block mt-1 text-xs font-semibold text-nas-skyLight hover:underline"
+                class="tap-btn !min-h-[40px] inline-flex items-center gap-1.5 mt-2 text-xs font-bold text-nas-amberLight hover:text-white underline transition"
               >
-                Chat on WhatsApp →
+                <span>Open in Google Maps (22.7574° N, 78.3553° E)</span>
+                <span>↗</span>
               </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-amber mb-1">
+                  PHONE &amp; WHATSAPP
+                </div>
+                <a href="tel:+917000131279" class="text-sm font-bold text-[#FAF8F5] hover:text-nas-amberLight transition">
+                  +91 7000131279
+                </a>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-amber mb-1">
+                  DIRECT CHAT
+                </div>
+                <a
+                  href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20I%20have%20an%20enquiry."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm font-bold text-emerald-400 hover:text-emerald-300 underline transition"
+                >
+                  Open WhatsApp API →
+                </a>
+              </div>
             </div>
           </div>
 
-          <!-- Explore 2-Column Link Grid -->
+          <!-- Explore Links -->
           <div>
-            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-sky mb-3">
+            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-amber mb-3.5">
               EXPLORE
             </div>
             <div class="grid grid-cols-2 gap-x-8 gap-y-2.5 max-w-xs text-sm text-stone-300">
-              <a href="#home" class="hover:text-nas-skyLight hover:translate-x-1 transition-all">Home</a>
-              <button type="button" onclick="openCategoryDrawer('all')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">All 15 Products</button>
-              <button type="button" onclick="openCategoryDrawer('flour-mills')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">Flour Mills &amp; Stones</button>
-              <button type="button" onclick="openCategoryDrawer('oils-lubricants')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">Oils &amp; Lubricants</button>
-              <button type="button" onclick="openCategoryDrawer('machine-bearings')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">NBC Bearings</button>
-              <button type="button" onclick="openCategoryDrawer('generator-parts')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">Generator &amp; Engine</button>
-              <button type="button" onclick="openCategoryDrawer('nuts-bolts')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">Nuts &amp; Bolts</button>
-              <button type="button" onclick="openCategoryDrawer('workshop-tools')" class="text-left hover:text-nas-skyLight hover:translate-x-1 transition-all">Spanners &amp; Tools</button>
+              <a href="#home" class="hover:text-nas-amberLight transition">Home</a>
+              <a href="#featured-catalog" onclick="selectMainCategory('flour-mills')" class="hover:text-nas-amberLight transition">Flour Mills</a>
+              <a href="#products-section" class="hover:text-nas-amberLight transition">Product Sectors</a>
+              <a href="#featured-catalog" onclick="selectMainCategory('oils-lubricants')" class="hover:text-nas-amberLight transition">Oils &amp; Grease</a>
+              <a href="#featured-catalog" onclick="selectMainCategory('machine-bearings')" class="hover:text-nas-amberLight transition">NBC Bearings</a>
+              <a href="#featured-catalog" onclick="selectMainCategory('generator-parts')" class="hover:text-nas-amberLight transition">Generator Parts</a>
+              <a href="#featured-catalog" onclick="selectMainCategory('nuts-bolts')" class="hover:text-nas-amberLight transition">Nuts &amp; Bolts</a>
+              <button type="button" onclick="openQuoteModal()" class="text-left hover:text-nas-amberLight transition">Part Inquiry</button>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Dotted Supply Map Spotlight on Pipariya, MP -->
+        <!-- Right Column: Realistic Interactive MP Topographic & Live Street Map -->
         <div class="lg:col-span-7">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-sky">
-              STORE LOCATION &amp; SUPPLY NETWORK • PIPARIYA, MP
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-nas-amber">
+                STORE LOCATION &amp; MADHYA PRADESH SUPPLY NETWORK
+              </div>
+              <p class="text-xs text-stone-400 mt-0.5">
+                National Auto Stores &bull; Mangalwara Bazaar, Pipariya, MP 461775 &bull; 22.7574° N, 78.3553° E
+              </p>
             </div>
-            <span class="text-[11px] font-medium text-stone-400">
-              Mangalwara Bazaar, Pipariya (Narmadapuram Dist.)
-            </span>
+
+            <!-- Map Mode Toggle -->
+            <div class="inline-flex rounded-lg bg-[#0B0D0F] p-1 border border-white/10">
+              <button
+                type="button"
+                id="tabTopoMapBtn"
+                onclick="switchFooterMapMode('topo')"
+                class="tap-btn !min-h-[38px] px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-nas-amber text-[#0B0D0F] transition"
+              >
+                MP Topographic Map
+              </button>
+              <button
+                type="button"
+                id="tabLiveMapBtn"
+                onclick="switchFooterMapMode('live')"
+                class="tap-btn !min-h-[38px] px-3.5 py-1.5 rounded-md text-xs font-semibold text-stone-300 hover:text-white transition"
+              >
+                Live Street Map
+              </button>
+            </div>
           </div>
 
-          <div class="relative w-full rounded-xl overflow-hidden bg-[#12161B]/65 border border-white/5 p-3">
-            <svg viewBox="0 0 640 275" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+          <!-- MAP VIEW 1: REALISTIC CARTOGRAPHIC & TOPOGRAPHIC MADHYA PRADESH MAP -->
+          <div id="topoMapPanel" class="relative w-full rounded-xl overflow-hidden bg-[#0A0E14] border border-nas-amber/30 shadow-2xl">
+            <svg viewBox="0 0 720 400" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
               <defs>
-                <pattern id="worldDotGrid" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
-                  <circle cx="3" cy="3" r="1.7" fill="#F59E0B" fill-opacity="0.22" />
-                </pattern>
+                <radialGradient id="cartoBgGrad" cx="52%" cy="54%" r="65%">
+                  <stop offset="0%" stop-color="#151D28" />
+                  <stop offset="60%" stop-color="#0E131B" />
+                  <stop offset="100%" stop-color="#080B10" />
+                </radialGradient>
+
+                <linearGradient id="mpStateFill" x1="120" y1="60" x2="620" y2="340" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1D2633" />
+                  <stop offset="50%" stop-color="#18202B" />
+                  <stop offset="100%" stop-color="#121822" />
+                </linearGradient>
+
+                <radialGradient id="satpuraElevation" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#92400E" stop-opacity="0.38" />
+                  <stop offset="55%" stop-color="#78350F" stop-opacity="0.18" />
+                  <stop offset="100%" stop-color="#18202B" stop-opacity="0" />
+                </radialGradient>
+
+                <filter id="riverGlow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feGaussianBlur stdDeviation="2.2" result="blur" />
+                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+
+                <radialGradient id="pipariyaRadarGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.48" />
+                  <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.14" />
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0" />
+                </radialGradient>
               </defs>
 
-              <!-- Dotted Regional Map Silhouette -->
-              <g fill="url(#worldDotGrid)">
-                <path d="M90 35 H215 L235 80 L215 125 L155 135 L110 105 Z" />
-                <path d="M185 150 L245 140 L275 180 L250 245 L210 255 L190 205 Z" />
-                <path d="M255 30 H445 L465 85 L430 130 L345 135 L295 110 L255 85 Z" />
-                <path d="M355 125 L435 125 L465 165 L425 225 L370 215 L350 165 Z" />
-                <path d="M450 55 H585 L605 115 L575 165 L515 170 L470 130 Z" />
+              <!-- Cartographic Base -->
+              <rect width="720" height="400" fill="url(#cartoBgGrad)" />
+
+              <!-- Latitude / Longitude Graticule Lines -->
+              <g stroke="#94A3B8" stroke-opacity="0.10" stroke-width="1">
+                <line x1="0" y1="65" x2="720" y2="65" />
+                <line x1="0" y1="145" x2="720" y2="145" />
+                <line x1="0" y1="225" x2="720" y2="225" />
+                <line x1="0" y1="305" x2="720" y2="305" />
+                <line x1="115" y1="0" x2="115" y2="400" />
+                <line x1="250" y1="0" x2="250" y2="400" />
+                <line x1="385" y1="0" x2="385" y2="400" />
+                <line x1="520" y1="0" x2="520" y2="400" />
+                <line x1="655" y1="0" x2="655" y2="400" />
               </g>
 
-              <!-- Supply Routes Radiating from Pipariya, MP -->
-              <path d="M240 122 Q305 118 370 154" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="3 5" stroke-opacity="0.7" fill="none" />
-              <path d="M370 154 Q435 110 505 116" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="3 5" stroke-opacity="0.7" fill="none" />
-              <path d="M370 154 Q330 185 285 202" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="3 5" stroke-opacity="0.55" fill="none" />
-
-              <!-- Secondary Hub Marker: Bhopal / Indore Belt -->
-              <g transform="translate(240, 122)">
-                <circle cx="0" cy="0" r="4.5" fill="#F59E0B" fill-opacity="0.85" />
-                <text x="-12" y="-10" text-anchor="end" fill="#D6D3D1" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Bhopal / Indore Belt</text>
+              <!-- Coordinate Labels -->
+              <g fill="#64748B" font-size="9" font-family="Plus Jakarta Sans, sans-serif" font-weight="600">
+                <text x="120" y="14">75°E</text>
+                <text x="255" y="14">77°E</text>
+                <text x="390" y="14">78.3°E</text>
+                <text x="525" y="14">80°E</text>
+                <text x="660" y="14">82°E</text>
+                <text x="8" y="61">25°N</text>
+                <text x="8" y="141">24°N</text>
+                <text x="8" y="221">22.7°N</text>
+                <text x="8" y="301">21.5°N</text>
               </g>
 
-              <!-- Secondary Hub Marker: Jabalpur / Itarsi Belt -->
-              <g transform="translate(505, 116)">
-                <circle cx="0" cy="0" r="4.5" fill="#F59E0B" fill-opacity="0.85" />
-                <text x="10" y="4" fill="#D6D3D1" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Itarsi &amp; Jabalpur</text>
+              <!-- Neighboring State Boundaries -->
+              <g stroke="#334155" stroke-width="1" stroke-dasharray="4 4" opacity="0.55">
+                <path d="M55 268 L175 278 L275 292 L370 302 L485 288 L595 276 L675 295" />
+                <path d="M595 145 L645 215 L625 320 L565 375" />
+                <path d="M265 18 L345 48 L435 55 L520 42" />
+              </g>
+              <g fill="#475569" font-size="9.5" font-weight="700" letter-spacing="0.16em" font-family="Plus Jakarta Sans, sans-serif">
+                <text x="72" y="325">MAHARASHTRA</text>
+                <text x="585" y="338">CHHATTISGARH</text>
+                <text x="355" y="34">UTTAR PRADESH</text>
+                <text x="72" y="92">RAJASTHAN</text>
               </g>
 
-              <!-- PRIMARY STORE HUB PIN: PIPARIYA, MP (Mangalwara Bazaar) -->
-              <g transform="translate(370, 154)">
-                <circle cx="0" cy="0" r="14" stroke="#FBBF24" stroke-width="1.5" class="map-pin-pulse" />
-                <circle cx="0" cy="0" r="10" fill="#F59E0B" fill-opacity="0.28" />
-                <circle cx="0" cy="0" r="5.5" fill="#FBBF24" stroke="#0B0D0F" stroke-width="1.5" />
+              <!-- Madhya Pradesh State Boundary Polygon -->
+              <path
+                d="M138 148 L168 126 L216 122 L248 92 L286 88 L302 52 L338 56 L354 94 L394 114 L446 108 L494 94 L548 98 L612 118 L636 146 L608 178 L588 214 L544 238 L492 272 L428 286 L364 294 L298 284 L236 272 L176 262 L126 244 L112 206 L132 178 Z"
+                fill="url(#mpStateFill)"
+                stroke="#F59E0B"
+                stroke-opacity="0.4"
+                stroke-width="1.6"
+              />
 
-                <rect x="12" y="-22" width="212" height="46" rx="6" fill="#0B0D0F" fill-opacity="0.92" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1" />
-                <text x="22" y="-5" fill="#FBBF24" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">Pipariya, MP (Main Store)</text>
-                <text x="22" y="13" fill="#E7E5E4" font-size="10.5" font-weight="500" font-family="Plus Jakarta Sans, sans-serif">Mangalwara Bazaar • Ph: 7000131279</text>
+              <!-- Satpura & Pachmarhi Mountain Range Topographic Contours -->
+              <ellipse cx="385" cy="248" rx="96" ry="42" fill="url(#satpuraElevation)" />
+              <g stroke="#D97706" stroke-opacity="0.24" stroke-width="1" fill="none">
+                <path d="M312 246 C332 224, 428 220, 456 244 C472 258, 434 274, 384 274 C336 274, 298 262, 312 246 Z" />
+                <path d="M332 247 C348 232, 416 230, 436 246 C446 256, 420 266, 384 266 C348 266, 322 258, 332 247 Z" />
+                <path d="M352 248 C364 238, 404 238, 416 248 C422 254, 404 260, 384 260 C364 260, 346 254, 352 248 Z" />
+              </g>
+              <text x="385" y="279" text-anchor="middle" fill="#D97706" fill-opacity="0.82" font-size="8.5" font-weight="700" letter-spacing="0.14em" font-family="Plus Jakarta Sans, sans-serif">
+                SATPURA RANGE &bull; PACHMARHI HILLS
+              </text>
+
+              <!-- Narmada River Winding Course -->
+              <path
+                d="M582 162 C552 174, 522 172, 492 182 C458 193, 424 196, 388 198 C354 200, 322 204, 286 212 C246 221, 198 226, 126 232"
+                stroke="#38BDF8"
+                stroke-opacity="0.55"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                filter="url(#riverGlow)"
+                fill="none"
+              />
+              <path
+                d="M582 162 C552 174, 522 172, 492 182 C458 193, 424 196, 388 198 C354 200, 322 204, 286 212 C246 221, 198 226, 126 232"
+                stroke="#7DD3FC"
+                stroke-opacity="0.82"
+                stroke-width="1.1"
+                stroke-linecap="round"
+                fill="none"
+              />
+              <text x="446" y="185" fill="#7DD3FC" fill-opacity="0.75" font-size="8.5" font-style="italic" font-weight="600" font-family="Plus Jakarta Sans, sans-serif" transform="rotate(-5 446 185)">
+                Narmada River Valley
+              </text>
+
+              <!-- NH-45 / SH-22 Highway & Itarsi–Pipariya–Jabalpur Rail Corridor -->
+              <g stroke="#FBBF24" stroke-opacity="0.54" stroke-width="1.6" stroke-linecap="round" fill="none">
+                <path d="M168 205 L268 176 L306 208 L322 222 L384 214 L432 204 L506 174" />
+                <path d="M384 214 L394 246 L422 268" />
+              </g>
+              <path
+                d="M322 222 L384 214 L432 204 L506 174"
+                stroke="#FDE68A"
+                stroke-opacity="0.65"
+                stroke-width="3.5"
+                stroke-dasharray="1.5 7"
+                fill="none"
+              />
+
+              <!-- Supply Coverage Radius Around Pipariya -->
+              <circle cx="384" cy="214" r="68" fill="url(#pipariyaRadarGlow)" />
+              <circle cx="384" cy="214" r="68" stroke="#F59E0B" stroke-opacity="0.3" stroke-width="1" stroke-dasharray="3 4" />
+
+              <!-- INTERACTIVE REGIONAL HUB PINS -->
+              <g onclick="selectMapHub('Indore', '365 km West via NH-45', 'Industrial & Automotive Lubricant Supply')" class="cursor-pointer">
+                <circle cx="168" cy="205" r="4.5" fill="#94A3B8" stroke="#0B0D0F" stroke-width="1.5" />
+                <text x="160" y="198" text-anchor="end" fill="#CBD5E1" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Indore</text>
+              </g>
+
+              <g onclick="selectMapHub('Bhopal', '175 km NW via NH-45 / Narmadapuram', 'State Capital Machinery & Bearing Logistics')" class="cursor-pointer">
+                <circle cx="268" cy="176" r="4.8" fill="#F59E0B" stroke="#0B0D0F" stroke-width="1.5" />
+                <text x="262" y="167" text-anchor="end" fill="#E2E8F0" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Bhopal</text>
+              </g>
+
+              <g onclick="selectMapHub('Narmadapuram', '85 km West along Narmada Belt', 'District Headquarters • Regular Dispatch')" class="cursor-pointer">
+                <circle cx="306" cy="208" r="4" fill="#FBBF24" stroke="#0B0D0F" stroke-width="1.2" />
+                <text x="299" y="201" text-anchor="end" fill="#CBD5E1" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Narmadapuram</text>
+              </g>
+
+              <g onclick="selectMapHub('Itarsi Junction', '68 km West via NH-45 / Rail', 'Major Rail & Industrial Spares Corridor')" class="cursor-pointer">
+                <circle cx="322" cy="222" r="4.2" fill="#FBBF24" stroke="#0B0D0F" stroke-width="1.2" />
+                <text x="316" y="235" text-anchor="end" fill="#CBD5E1" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Itarsi</text>
+              </g>
+
+              <g onclick="selectMapHub('Sohagpur', '18 km West on SH-22', 'Same-Day Flour Mill, Oil & Bearing Supply')" class="cursor-pointer">
+                <circle cx="356" cy="217" r="3.6" fill="#FDE68A" />
+                <text x="354" y="230" text-anchor="middle" fill="#A8A29E" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Sohagpur</text>
+              </g>
+
+              <g onclick="selectMapHub('Bankhedi', '22 km East on SH-22', 'Same-Day Agricultural & Chakki Spares Delivery')" class="cursor-pointer">
+                <circle cx="416" cy="208" r="3.6" fill="#FDE68A" />
+                <text x="424" y="220" text-anchor="start" fill="#A8A29E" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Bankhedi</text>
+              </g>
+
+              <g onclick="selectMapHub('Pachmarhi', '52 km South via Matkuli Ghat', 'Generator Parts, Lubricants & Hardware Supply')" class="cursor-pointer">
+                <circle cx="394" cy="246" r="4" fill="#FBBF24" stroke="#0B0D0F" stroke-width="1.2" />
+                <text x="403" y="250" fill="#CBD5E1" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Pachmarhi</text>
+              </g>
+
+              <g onclick="selectMapHub('Chhindwara', '135 km South via Tamia / Parasia', 'Satpura Belt Flour Mill & Genset Spares')" class="cursor-pointer">
+                <circle cx="422" cy="268" r="4.2" fill="#F59E0B" stroke="#0B0D0F" stroke-width="1.5" />
+                <text x="431" y="272" fill="#CBD5E1" font-size="10" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Chhindwara</text>
+              </g>
+
+              <g onclick="selectMapHub('Jabalpur', '165 km NE via Gadarwara / Narsinghpur', 'Mahakoshal Heavy Machinery & Mill Supply')" class="cursor-pointer">
+                <circle cx="506" cy="174" r="4.8" fill="#F59E0B" stroke="#0B0D0F" stroke-width="1.5" />
+                <text x="515" y="171" fill="#E2E8F0" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Jabalpur</text>
+              </g>
+
+              <!-- PRIMARY STORE PIN: NATIONAL AUTO STORES — PIPARIYA, MP -->
+              <g transform="translate(384, 214)" onclick="selectMapHub('National Auto Stores (Main Shop)', 'Mangalwara Bazaar, Pipariya, MP 461775 • 22.7574° N, 78.3553° E', 'Open Today • Ph: +91 7000131279')" class="cursor-pointer">
+                <circle cx="0" cy="0" r="16" stroke="#FBBF24" stroke-width="1.6" class="map-pin-pulse" />
+                <circle cx="0" cy="0" r="10" fill="#F59E0B" fill-opacity="0.34" />
+                <circle cx="0" cy="0" r="5.8" fill="#FBBF24" stroke="#0B0D0F" stroke-width="1.8" />
+
+                <polyline points="5,-5 22,-34 34,-34" stroke="#FBBF24" stroke-width="1.5" fill="none" />
+                <rect x="34" y="-58" width="242" height="48" rx="7" fill="#0B0D0F" fill-opacity="0.96" stroke="#F59E0B" stroke-width="1.4" />
+                <circle cx="46" cy="-42" r="3.5" fill="#22C55E" />
+                <text x="55" y="-39" fill="#FBBF24" font-size="11.5" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">NATIONAL AUTO STORES</text>
+                <text x="44" y="-21" fill="#F5F5F4" font-size="9.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">22.7574° N, 78.3553° E &bull; Pipariya</text>
+              </g>
+
+              <!-- Compass Rose -->
+              <g transform="translate(676, 46)">
+                <circle cx="0" cy="0" r="18" fill="#0B0D0F" fill-opacity="0.82" stroke="#475569" stroke-width="1" />
+                <polygon points="0,-13 3.5,0 0,-2 -3.5,0" fill="#F59E0B" />
+                <polygon points="0,13 3.5,0 0,2 -3.5,0" fill="#64748B" />
+                <text x="0" y="-15" text-anchor="middle" fill="#FBBF24" font-size="8" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">N</text>
+              </g>
+
+              <!-- Scale Bar & Map Legend -->
+              <g transform="translate(18, 356)">
+                <rect x="0" y="0" width="335" height="30" rx="6" fill="#0B0D0F" fill-opacity="0.88" stroke="#334155" stroke-width="1" />
+                <line x1="12" y1="18" x2="72" y2="18" stroke="#E2E8F0" stroke-width="1.5" />
+                <line x1="12" y1="14" x2="12" y2="21" stroke="#E2E8F0" stroke-width="1.5" />
+                <line x1="42" y1="15" x2="42" y2="20" stroke="#94A3B8" stroke-width="1" />
+                <line x1="72" y1="14" x2="72" y2="21" stroke="#E2E8F0" stroke-width="1.5" />
+                <text x="42" y="11" text-anchor="middle" fill="#94A3B8" font-size="8" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">0       50      100 km</text>
+
+                <circle cx="96" cy="15" r="4" fill="#FBBF24" />
+                <text x="104" y="18" fill="#E2E8F0" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Pipariya Store</text>
+
+                <line x1="176" y1="15" x2="194" y2="15" stroke="#FBBF24" stroke-width="1.8" />
+                <text x="199" y="18" fill="#CBD5E1" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">NH-45 / Rail</text>
+
+                <line x1="258" y1="15" x2="276" y2="15" stroke="#38BDF8" stroke-width="2" />
+                <text x="281" y="18" fill="#7DD3FC" font-size="8.5" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Narmada</text>
               </g>
             </svg>
+
+            <!-- Interactive Hub Readout & Direct Google Maps Button -->
+            <div class="px-4 py-3 bg-[#11161F] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div id="mapHubInfo" class="text-xs">
+                <span class="font-bold text-nas-amberLight">National Auto Stores (Main Shop)</span>
+                <span class="text-stone-400"> &bull; Mangalwara Bazaar, Pipariya, MP 461775 &bull; 22.7574° N, 78.3553° E</span>
+              </div>
+              <a
+                href="https://www.google.com/maps/place/National+Auto+Stores/@22.7573748,78.3551505,18z/data=!4m6!3m5!1s0x397e43c7f590354b:0xff0b409a40a5534e!8m2!3d22.7573948!4d78.3552633!16s%2Fg%2F11v0rj1vb8?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tap-btn !min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-nas-amber hover:bg-nas-amberLight text-[#0B0D0F] text-xs font-extrabold px-4 py-2.5 rounded-[5px] whitespace-nowrap transition"
+              >
+                <span>Open in Google Maps</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- MAP VIEW 2: EMBEDDED INTERACTIVE LIVE STREET MAP -->
+          <div id="liveMapPanel" class="hidden relative w-full rounded-xl overflow-hidden bg-[#0A0E14] border border-nas-amber/30 shadow-2xl">
+            <div class="relative w-full h-[340px] sm:h-[370px] bg-[#13161B]">
+              <iframe
+                title="National Auto Stores - Mangalwara Bazaar, Pipariya, MP 461775"
+                src="https://maps.google.com/maps?q=22.7573948,78.3552633+(National%20Auto%20Stores)&t=&z=18&ie=UTF8&iwloc=B&output=embed"
+                class="w-full h-full border-0"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+              <!-- Pinpoint Coordinates Overlay Card -->
+              <div class="pointer-events-none absolute bottom-3 left-3 bg-[#0B0D0F]/92 backdrop-blur-md border border-nas-amber/40 rounded-lg px-3.5 py-2 shadow-xl">
+                <div class="text-[11px] font-extrabold text-nas-amberLight">National Auto Stores</div>
+                <div class="text-[10px] font-medium text-stone-300">22.7574° N, 78.3553° E &bull; Mangalwara Bazaar</div>
+              </div>
+            </div>
+            <div class="px-4 py-3 bg-[#11161F] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs text-stone-300">
+                <strong class="text-nas-amberLight">National Auto Stores</strong> &bull; Mangalwara Bazaar, Pipariya, MP 461775
+              </div>
+              <a
+                href="https://www.google.com/maps/place/National+Auto+Stores/@22.7573748,78.3551505,18z/data=!4m6!3m5!1s0x397e43c7f590354b:0xff0b409a40a5534e!8m2!3d22.7573948!4d78.3552633!16s%2Fg%2F11v0rj1vb8?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="tap-btn !min-h-[44px] inline-flex items-center justify-center gap-1.5 bg-nas-amber hover:bg-nas-amberLight text-[#0B0D0F] text-xs font-extrabold px-4 py-2.5 rounded-[5px] whitespace-nowrap transition"
+              >
+                <span>Open in Google Maps</span>
+                <span>↗</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Bottom Copyright Bar -->
       <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-stone-400">
-        <p>© 2026 National Auto Store, Mangalwara Bazaar, Pipariya, MP. All rights reserved.</p>
-        <p>Industrial Oil • NBC Bearings • Flour Mill &amp; Generator Parts • Ph: 7000131279</p>
+        <p>&copy; 2026 National Auto Store, Mangalwara Bazaar, Pipariya, MP 461775. All rights reserved.</p>
+        <p>Industrial Oil &bull; NBC Bearings &bull; Flour Mill &amp; Generator Spares &bull; Ph: +91 7000131279</p>
       </div>
     </div>
   </footer>
 
 
   <!-- ===================================================================== -->
-  <!-- FLOATING WHATSAPP DIRECT ENQUIRY BUTTON (7000131279)                  -->
+  <!-- FLOATING 1-TAP WHATSAPP ENQUIRY PILL (BOTTOM-RIGHT)                   -->
   <!-- ===================================================================== -->
   <a
     href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20(Mangalwara%20Bazaar%2C%20Pipariya)%2C%20I%20want%20to%20enquire%20about%20products."
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Enquire on WhatsApp"
-    class="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border border-white/20 transition-transform duration-250 hover:scale-105"
+    class="tap-btn fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#15803D] text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-full shadow-2xl border border-white/25 transition-transform duration-200"
   >
-    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+    <svg class="w-5 h-5 fill-current flex-shrink-0" viewBox="0 0 24 24">
       <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 005.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
     </svg>
     <span>WhatsApp: 7000131279</span>
@@ -776,86 +1102,102 @@
 
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE DRAWER: FULL 15-PRODUCT CATALOG & PHOTO FILENAMES GUIDE   -->
+  <!-- FULL-SCREEN CLICK-TO-ZOOM IMAGE LIGHTBOX MODAL                        -->
   <!-- ===================================================================== -->
-  <div id="categoryDrawerBackdrop" onclick="closeCategoryDrawer()" class="hidden fixed inset-0 bg-[#0B0D0F]/75 backdrop-blur-xs z-50 transition-opacity"></div>
-  <aside id="categoryDrawer" class="fixed top-0 right-0 h-full w-full max-w-3xl bg-nas-stoneBg text-nas-navy z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
-    
-    <!-- Drawer Header -->
-    <div class="px-6 sm:px-8 py-5 bg-[#14181D] text-white flex items-center justify-between">
-      <div>
-        <span id="drawerCategoryEyebrow" class="text-[11px] font-bold uppercase tracking-[0.2em] text-nas-sky">NATIONAL AUTO STORE • PIPARIYA CATALOG</span>
-        <h3 id="drawerCategoryTitle" class="text-xl sm:text-2xl font-bold mt-1 text-[#FAF8F5]">All 15 Catalog Products</h3>
+  <div id="imageZoomModal" class="hidden fixed inset-0 z-[60] bg-[#0B0D0F]/95 backdrop-blur-md flex flex-col">
+    <!-- Top Controls Bar -->
+    <div class="px-4 sm:px-8 py-4 bg-[#13161B] border-b border-white/10 flex items-center justify-between gap-4">
+      <div class="min-w-0">
+        <span id="zoomProductBrand" class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-nas-amberLight">BRAND</span>
+        <h3 id="zoomProductTitle" class="text-sm sm:text-lg font-bold text-[#FAF8F5] truncate">Product Name</h3>
       </div>
-      <button type="button" onclick="closeCategoryDrawer()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-nas-sky hover:text-[#0B0D0F] text-white flex items-center justify-center transition">
-        ✕
-      </button>
-    </div>
 
-    <!-- Category Filter Pills inside Drawer -->
-    <div class="px-6 sm:px-8 py-3.5 bg-nas-stoneCard border-b border-nas-stoneBorder flex items-center gap-2 overflow-x-auto">
-      <button type="button" onclick="renderDrawerItems('all')" data-tab="all" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nas-navy text-white whitespace-nowrap transition">All (15)</button>
-      <button type="button" onclick="renderDrawerItems('flour-mills')" data-tab="flour-mills" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Flour Mills &amp; Stones</button>
-      <button type="button" onclick="renderDrawerItems('oils-lubricants')" data-tab="oils-lubricants" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Oils &amp; Lubricants</button>
-      <button type="button" onclick="renderDrawerItems('machine-bearings')" data-tab="machine-bearings" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Machine Bearings</button>
-      <button type="button" onclick="renderDrawerItems('generator-parts')" data-tab="generator-parts" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Generator &amp; Engine</button>
-      <button type="button" onclick="renderDrawerItems('nuts-bolts')" data-tab="nuts-bolts" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Nuts &amp; Bolts</button>
-      <button type="button" onclick="renderDrawerItems('workshop-tools')" data-tab="workshop-tools" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition">Spanners &amp; Tools</button>
-      <button type="button" onclick="renderDrawerItems('photo-guide')" data-tab="photo-guide" class="drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap transition">Photo Filenames Guide</button>
-    </div>
-
-    <!-- Structured Product Cards or Photo Guide View -->
-    <div id="drawerItemsGrid" class="flex-1 overflow-y-auto p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-      <!-- Populated dynamically via JS -->
-    </div>
-
-    <!-- Drawer Footer -->
-    <div class="px-6 sm:px-8 py-4 bg-nas-stoneCard border-t border-nas-stoneBorder flex flex-wrap items-center justify-between gap-3">
-      <p class="text-xs text-stone-600">Mangalwara Bazaar, Pipariya • Ph: 7000131279</p>
-      <div class="flex items-center gap-2">
-        <a
-          href="https://wa.me/917000131279?text=Hello%20National%20Auto%20Store%20Pipariya%2C%20I%20want%20to%20enquire%20about%20items%20from%20your%20catalog."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="bg-nas-sky hover:bg-nas-skyLight text-[#0B0D0F] text-xs font-bold px-4 py-2.5 rounded-[3px] whitespace-nowrap transition"
-        >
-          WhatsApp Enquiry
-        </a>
-        <button type="button" onclick="closeCategoryDrawer(); openQuoteModal();" class="bg-nas-steel hover:bg-nas-steelHover text-white text-xs font-semibold px-4 py-2.5 rounded-[3px] whitespace-nowrap transition">
-          Send Part Inquiry
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button type="button" onclick="adjustZoom(-0.4)" aria-label="Zoom Out" class="tap-btn px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">
+          &minus;
+        </button>
+        <span id="zoomLevelLabel" class="text-xs font-mono font-bold text-nas-amberLight px-2 min-w-[48px] text-center">100%</span>
+        <button type="button" onclick="adjustZoom(0.4)" aria-label="Zoom In" class="tap-btn px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-bold">
+          +
+        </button>
+        <button type="button" onclick="resetZoom()" class="tap-btn hidden sm:inline-flex items-center px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-stone-200 text-xs font-semibold">
+          1x Reset
+        </button>
+        <button type="button" onclick="closeImageZoomModal()" aria-label="Close Zoom" class="tap-btn w-11 h-11 rounded-full bg-nas-amber hover:bg-nas-amberLight text-[#0B0D0F] font-extrabold flex items-center justify-center ml-1">
+          &#10005;
         </button>
       </div>
     </div>
-  </aside>
+
+    <!-- Interactive Pan & Zoom Viewport (Supports Mouse & Touch Drag) -->
+    <div
+      id="zoomViewport"
+      onwheel="handleZoomWheel(event)"
+      onmousedown="startZoomDrag(event)"
+      onmousemove="onZoomDrag(event)"
+      onmouseup="endZoomDrag()"
+      onmouseleave="endZoomDrag()"
+      ontouchstart="startTouchZoomDrag(event)"
+      ontouchmove="onTouchZoomDrag(event)"
+      ontouchend="endZoomDrag()"
+      class="flex-1 relative overflow-hidden flex items-center justify-center p-4 select-none cursor-zoom-in"
+    >
+      <img
+        id="zoomTargetImg"
+        src=""
+        alt=""
+        onclick="toggleClickZoom(event)"
+        draggable="false"
+        class="max-h-[70vh] max-w-[92vw] object-contain rounded-lg bg-white p-2.5 shadow-2xl transition-transform duration-200 ease-out"
+      />
+      <div class="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/80 border border-white/15 text-stone-200 text-[11px] px-3.5 py-1.5 rounded-full whitespace-nowrap">
+        Tap image or + / &minus; to zoom &bull; Drag to pan
+      </div>
+    </div>
+
+    <!-- Bottom Specs & 1-Tap WhatsApp Enquire Bar -->
+    <div class="px-4 sm:px-8 py-4 bg-[#13161B] border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p id="zoomProductSpec" class="text-xs text-stone-300 max-w-2xl line-clamp-2"></p>
+      <a
+        id="zoomWhatsAppLink"
+        href="https://wa.me/917000131279"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tap-btn inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] active:bg-[#15803D] text-white text-xs font-extrabold px-5 py-3 rounded-[5px] whitespace-nowrap shadow-lg"
+      >
+        <span>Enquire on WhatsApp (7000131279)</span>
+      </a>
+    </div>
+  </div>
 
 
   <!-- ===================================================================== -->
-  <!-- CONTACT / WHATSAPP PART INQUIRY MODAL                                 -->
+  <!-- QUICK INQUIRY MODAL WITH "SEND VIA WHATSAPP" INTEGRATION              -->
   <!-- ===================================================================== -->
   <div id="quoteModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B0D0F]/80 backdrop-blur-xs">
-    <div class="bg-nas-stoneBg border border-nas-stoneBorder rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
-      <div class="px-6 py-5 bg-[#14181D] text-white flex items-center justify-between">
+    <div class="bg-nas-stone border border-nas-stoneBorder rounded-2xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="px-6 py-5 bg-[#13161B] text-white flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-nas-sky">MANGALWARA BAZAAR • PIPARIYA</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-nas-amber">MANGALWARA BAZAAR &bull; PIPARIYA</span>
           <h3 class="text-lg font-bold text-[#FAF8F5]">Part &amp; Bulk Supply Inquiry</h3>
         </div>
-        <button type="button" onclick="closeQuoteModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-nas-sky hover:text-[#0B0D0F] flex items-center justify-center transition">✕</button>
+        <button type="button" onclick="closeQuoteModal()" class="tap-btn w-10 h-10 rounded-full bg-white/10 hover:bg-nas-amber hover:text-[#0B0D0F] flex items-center justify-center transition">&#10005;</button>
       </div>
       <form onsubmit="handleQuoteSubmit(event)" class="p-6 space-y-4">
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Your Name / Workshop / Mill Name</label>
-          <input id="enquiryNameInput" type="text" required placeholder="e.g., Sharma Flour Mill, Pipariya" class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-nas-sky" />
+          <input id="enquiryNameInput" type="text" required placeholder="e.g., Sharma Flour Mill, Pipariya" class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-3 text-sm bg-white focus:outline-none focus:border-nas-amber" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Phone / WhatsApp Number</label>
-          <input id="enquiryPhoneInput" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-nas-sky" />
+          <input id="enquiryPhoneInput" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-3 text-sm bg-white focus:outline-none focus:border-nas-amber" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Product Category</label>
-          <select id="quoteCategorySelect" class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-nas-sky">
+          <select id="quoteCategorySelect" class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-3 text-sm bg-white focus:outline-none focus:border-nas-amber">
             <option value="Flour Mills & Emery Stones">Flour Mills &amp; Emery Stones</option>
             <option value="Industrial Oils & Lubricants">Industrial Oils &amp; Lubricants</option>
-            <option value="Machine Bearings">Machine Bearings (NBC)</option>
+            <option value="Machine Bearings (NBC)">Machine Bearings (NBC)</option>
             <option value="Generator & Diesel Engine Parts">Generator &amp; Diesel Engine Parts</option>
             <option value="Nuts, Bolts & Fasteners">Nuts, Bolts &amp; Fasteners</option>
             <option value="Workshop Spanners & Hand Tools">Workshop Spanners &amp; Hand Tools</option>
@@ -864,99 +1206,86 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-stone-700 mb-1">Required Item / Size / Quantity</label>
-          <textarea id="enquiryDetailsInput" rows="3" required placeholder="Specify brand, bearing number, HP rating, or quantity..." class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-nas-sky"></textarea>
+          <textarea id="enquiryDetailsInput" rows="3" required placeholder="Specify brand, bearing number, HP rating, or quantity..." class="w-full border border-nas-stoneBorder rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-nas-amber"></textarea>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <button
-            type="button"
-            onclick="sendEnquiryViaWhatsApp()"
-            class="w-full py-3 rounded-[4px] bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold tracking-wide transition shadow-md"
-          >
-            Send via WhatsApp
-          </button>
+        <div class="pt-1">
           <button
             type="submit"
-            class="w-full py-3 rounded-[4px] bg-nas-sky hover:bg-nas-skyLight text-[#0B0D0F] text-xs font-extrabold tracking-wide transition shadow-md"
+            class="tap-btn w-full py-3.5 rounded-[5px] bg-[#16A34A] hover:bg-[#15803D] active:bg-[#15803D] text-white text-xs sm:text-sm font-extrabold tracking-wide transition shadow-md"
           >
-            Submit Enquiry
+            Send via WhatsApp (7000131279)
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-24 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#14181D] text-[#FAF8F5] border-l-4 border-nas-sky px-5 py-3.5 rounded-lg shadow-2xl text-sm font-medium">
-    Thank you! Your inquiry has been recorded for National Auto Store, Pipariya.
-  </div>
-
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT: CAROUSEL ENGINE, WHATSAPP API & 15-PRODUCT CATALOG        -->
+  <!-- JAVASCRIPT: SECTOR CAROUSEL, 15-ITEM CATALOG, ZOOM LIGHTBOX & MAP     -->
   <!-- ===================================================================== -->
   <script>
-    // 6 Core Categories for the "Our Products" Full-Bleed Carousel
-    const productCategories = [
+    // 6 Core Sectors for "Our Products" Carousel
+    const productSectors = [
       {
         id: 'flour-mills',
         title: 'Flour Mills & Emery Stones',
         subtitle: 'Chirag 2 HP, Olva 1.5 HP, Laxmi 16", Choyal Mills & Grind Master Stones',
-        gradient: 'linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(11,13,15,0.88) 100%)',
+        gradient: 'linear-gradient(180deg, rgba(19,22,27,0.20) 0%, rgba(11,13,15,0.90) 100%)',
         bgColors: ['#92400E', '#1A140E'],
         iconType: 'mill',
-        count: 6
+        badgeText: '6 Items'
       },
       {
         id: 'oils-lubricants',
         title: 'Industrial Oils & Lubricants',
         subtitle: 'Castrol EDGE 0W-40, Veedol Tractol 20W-40 & HP Enklo 68 Hydraulic Oil',
-        gradient: 'linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(11,13,15,0.88) 100%)',
+        gradient: 'linear-gradient(180deg, rgba(19,22,27,0.20) 0%, rgba(11,13,15,0.90) 100%)',
         bgColors: ['#78350F', '#181410'],
         iconType: 'oil',
-        count: 3
+        badgeText: '3 Items'
       },
       {
         id: 'machine-bearings',
         title: 'Machine Bearings',
         subtitle: 'NBC Precision Deep-Groove Ball, Taper Roller & Pillow Block Bearings',
-        gradient: 'linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(11,13,15,0.88) 100%)',
+        gradient: 'linear-gradient(180deg, rgba(19,22,27,0.20) 0%, rgba(11,13,15,0.90) 100%)',
         bgColors: ['#374151', '#111317'],
         iconType: 'bearing',
-        count: 1
+        badgeText: 'NBC Range'
       },
       {
         id: 'generator-parts',
         title: 'Generator & Diesel Engine Parts',
         subtitle: 'Bajaj-M Genset Assemblies, Piston Liner Kits, Cylinder Heads & Valves',
-        gradient: 'linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(11,13,15,0.88) 100%)',
+        gradient: 'linear-gradient(180deg, rgba(19,22,27,0.20) 0%, rgba(11,13,15,0.90) 100%)',
         bgColors: ['#44403C', '#141210'],
         iconType: 'generator',
-        count: 3
+        badgeText: '3 Items'
       },
       {
         id: 'nuts-bolts',
         title: 'Nuts, Bolts & Fasteners',
-        subtitle: 'High-Tensile MS/SS Hex Bolts, Heavy Nuts, Plain & Spring Lock Washers',
-        gradient: 'linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(11,13,15,0.88) 100%)',
+        subtitle: 'High-Tensile MS/SS Hex Bolts, Heavy Nuts, Flat & Spring Lock Washers',
+        gradient: 'linear-gradient(180deg, rgba(19,22,27,0.20) 0%, rgba(11,13,15,0.90) 100%)',
         bgColors: ['#57534E', '#161412'],
         iconType: 'bolts',
-        count: 1
+        badgeText: 'All Sizes'
       },
       {
         id: 'workshop-tools',
         title: 'Workshop Spanners & Hand Tools',
         subtitle: 'Chrome Vanadium Drop-Forged Double Open-End Spanner Sets (6mm–32mm+)',
-        gradient: 'linear-gradient(180deg, rgba(20,24,29,0.22) 0%, rgba(11,13,15,0.88) 100%)',
+        gradient: 'linear-gradient(180deg, rgba(19,22,27,0.20) 0%, rgba(11,13,15,0.90) 100%)',
         bgColors: ['#854D0E', '#17130E'],
         iconType: 'tools',
-        count: 1
+        badgeText: 'Tool Sets'
       }
     ];
 
-    // All 15 Uploaded Products with Exact Brand Names, Models, Specs & Local Image Paths
+    // Exact 15 Production Products & Local GitHub Pages images/ Paths
     const catalogProducts = [
-      // 1. FLOUR MILLS & EMERY STONES (6 Items)
       {
         id: 'chirag-2hp',
         category: 'flour-mills',
@@ -966,7 +1295,7 @@
         image: 'images/chirag-2hp.jpg',
         fallbackType: 'mill',
         name: 'Chirag 2.0 HP Domestic Flour Mill',
-        spec: 'Automatic cabinet domestic atta chakki with 2.0 HP heavy-duty motor & 5-year warranty.'
+        spec: 'Cabinet-style automatic domestic atta chakki with 2.0 HP motor, designer front panel, and 5-year motor warranty.'
       },
       {
         id: 'olva-1-5hp',
@@ -977,13 +1306,13 @@
         image: 'images/olva-1-5hp.jpg',
         fallbackType: 'mill',
         name: 'Olva 1.5 HP Table Top Flour Mill',
-        spec: 'SS202 stainless steel body, 100% copper wire 1.5 HP single-phase (960 RPM) motor, 6" heavy emery stone, L&T MCB switch, 38 kg weight, 1-year warranty.'
+        spec: 'SS202 stainless steel body, 100% copper wire 1.5 HP single-phase (960 RPM) motor, 6" heavy-quality emery stone, L&T MCB switch, 38 kg weight, 1-year warranty.'
       },
       {
         id: 'laxmi-16',
         category: 'flour-mills',
         categoryLabel: 'Flour Mills & Emery Stones',
-        brand: 'LAXMI (AHMEDABAD)',
+        brand: 'LAXMI',
         badge: '16" Commercial Chakki',
         image: 'images/laxmi-16.jpg',
         fallbackType: 'mill',
@@ -995,57 +1324,55 @@
         category: 'flour-mills',
         categoryLabel: 'Flour Mills & Emery Stones',
         brand: 'CHOYAL',
-        badge: 'Industrial Vertical Mill',
+        badge: 'Vertical Commercial Mill',
         image: 'images/choyal-vertical.jpg',
         fallbackType: 'mill',
         name: 'Choyal Vertical Commercial Flour Mill',
-        spec: 'Heavy-duty industrial vertical flour mill with high-capacity hopper, stainless steel grinding chamber, and blue reinforced frame.'
+        spec: 'Heavy-duty industrial vertical flour mill featuring high-capacity orange hopper, stainless-steel grinding chamber, and blue structural frame.'
       },
       {
         id: 'choyal-horizontal',
         category: 'flour-mills',
         categoryLabel: 'Flour Mills & Emery Stones',
         brand: 'CHOYAL',
-        badge: 'Commercial Horizontal',
+        badge: 'Horizontal Chakki',
         image: 'images/choyal-horizontal.jpg',
         fallbackType: 'mill',
-        name: 'Choyal Horizontal Commercial Flour Mill',
-        spec: 'Classic horizontal commercial atta chakki engineered for continuous high-output milling.'
+        name: 'Choyal Horizontal Flour Mill & Emery Stones',
+        spec: 'Classic horizontal commercial flour mill engineered for continuous grain milling, paired with precision emery stones.'
       },
       {
         id: 'choyal-stones',
         category: 'flour-mills',
         categoryLabel: 'Flour Mills & Emery Stones',
-        brand: 'CHOYAL / GRIND MASTER / AVON',
+        brand: 'CHOYAL / GRIND MASTER',
         badge: 'Emery Grinding Stones',
         image: 'images/choyal-stones.jpg',
         fallbackType: 'mill',
         name: 'Choyal / Grind Master / Avon S.E.S Emery Stones',
-        spec: "India's No.1 flour mill grinding stones (Sabko Special / Saboo Special) for domestic & industrial chakkis."
+        spec: 'Complete range of flour mill grinding stones (Sabko Special & Saboo Special) for domestic and commercial chakkis.'
       },
-
-      // 2. INDUSTRIAL OILS & LUBRICANTS (3 Items)
       {
         id: 'castrol-edge-0w40',
         category: 'oils-lubricants',
         categoryLabel: 'Industrial Oils & Lubricants',
-        brand: 'CASTROL EDGE',
-        badge: '0W-40 • 1L Full Synthetic',
+        brand: 'CASTROL',
+        badge: '0W-40 • 1L Synthetic',
         image: 'images/castrol-edge-0w40.jpg',
         fallbackType: 'oil',
         name: 'Castrol EDGE 0W-40 Full Synthetic Engine Oil (1L)',
-        spec: 'API SP / ACEA C3, BS VI ready advanced synthetic oil for Petrol, CNG, Diesel & Hybrid engines.'
+        spec: 'Advanced full-synthetic engine oil (API SP / ACEA C3, BS VI ready) engineered for Petrol, CNG, Diesel, and Hybrid engines.'
       },
       {
         id: 'veedol-tractol',
         category: 'oils-lubricants',
         categoryLabel: 'Industrial Oils & Lubricants',
-        brand: 'VEEDOL TRACTOL',
-        badge: '20W-40 • 10L Tractor Oil',
+        brand: 'VEEDOL',
+        badge: '20W-40 • 10L Bucket',
         image: 'images/veedol-tractol.jpg',
         fallbackType: 'oil',
         name: 'Veedol Tractol 20W-40 Tractor Engine Oil (10L)',
-        spec: 'API CF-4 heavy-duty agricultural tractor engine oil for assured engine protection.'
+        spec: 'API CF-4 heavy-duty diesel engine oil specially formulated for tractors, harvesters, and agricultural machinery (10L bucket).'
       },
       {
         id: 'hp-enklo-68',
@@ -1055,87 +1382,79 @@
         badge: 'ENKLO 68 • Anti-Wear',
         image: 'images/hp-enklo-68.jpg',
         fallbackType: 'oil',
-        name: 'HP Enklo 68 Superior Hydraulic Oil',
-        spec: 'Premium anti-wear hydraulic oil with superior oxidation stability, corrosion protection & low foaming for heavy machinery.'
+        name: 'HP Enklo 68 Hydraulic Oil',
+        spec: 'Premium anti-wear hydraulic oil offering superior oxidation stability, corrosion protection, and low foaming for heavy machinery.'
       },
-
-      // 3. MACHINE BEARINGS (1 Item)
       {
         id: 'nbc-bearings',
         category: 'machine-bearings',
         categoryLabel: 'Machine Bearings',
         brand: 'NBC BEARINGS',
-        badge: 'Genuine Precision Bearings',
+        badge: 'Precision Bearings',
         image: 'images/nbc-bearings.jpg',
         fallbackType: 'bearing',
         name: 'NBC Precision Ball & Roller Bearings',
-        spec: 'Genuine NBC deep-groove ball bearings, taper roller bearings, and pillow block units for flour mills, generators, motors, and agricultural machinery.'
+        spec: 'Genuine NBC deep-groove ball bearings, taper roller bearings, and pillow-block units for flour mills, electric motors, and industrial drives.'
       },
-
-      // 4. GENERATOR & DIESEL ENGINE PARTS (3 Items)
       {
-        id: 'bajaj-m-genset',
+        id: 'bajaj-generator',
         category: 'generator-parts',
         categoryLabel: 'Generator & Diesel Engine Parts',
         brand: 'BAJAJ-M',
         badge: 'Diesel Genset & Alternator',
-        image: 'images/bajaj-m-genset.jpg',
+        image: 'images/bajaj-generator.jpg',
         fallbackType: 'generator',
         name: 'Bajaj-M Diesel Generator Set & Alternator Assemblies',
-        spec: 'Heavy-duty air/water-cooled diesel engine generator sets on trolley frames, plus alternators, AVRs, and coupling spares.'
+        spec: 'Heavy-duty diesel generator sets, alternators, AVRs, and trolley-mounted power units for agricultural and commercial backup.'
       },
       {
         id: 'piston-liner-kit',
         category: 'generator-parts',
         categoryLabel: 'Generator & Diesel Engine Parts',
-        brand: 'OEM ENGINE SPARES',
+        brand: 'ENGINE SPARES',
         badge: 'Piston, Liner & Ring Kit',
         image: 'images/piston-liner-kit.jpg',
         fallbackType: 'generator',
         name: 'Diesel Engine Piston, Cylinder Liner & Ring Kits',
-        spec: 'Complete cylinder sleeve liners, aluminum alloy pistons, gudgeon pins, piston rings, and circlips for stationary diesel engines & tractors.'
+        spec: 'Precision-machined cylinder liners, aluminum alloy pistons, gudgeon pins, circlips, and piston ring sets for diesel engines.'
       },
       {
         id: 'engine-overhaul-kit',
         category: 'generator-parts',
         categoryLabel: 'Generator & Diesel Engine Parts',
-        brand: 'HEAVY ENGINE PARTS',
+        brand: 'ENGINE SPARES',
         badge: 'Head, Valves & Con-Rod',
         image: 'images/engine-overhaul-kit.jpg',
         fallbackType: 'generator',
         name: 'Cylinder Head, Valves, Connecting Rod & Gasket Overhaul Kit',
-        spec: 'Precision forged connecting rods, inlet/exhaust valves, cylinder head assemblies, and full gasket sealing kits.'
+        spec: 'Complete top-end engine overhaul components including cylinder head, intake/exhaust valves, forged connecting rod, and gasket set.'
       },
-
-      // 5. NUTS, BOLTS & FASTENERS (1 Item)
       {
-        id: 'hex-bolt-nut-washer',
+        id: 'nuts-bolts-washers',
         category: 'nuts-bolts',
         categoryLabel: 'Nuts, Bolts & Fasteners',
         brand: 'INDUSTRIAL FASTENERS',
-        badge: 'MS / SS • All Sizes',
-        image: 'images/hex-bolt-nut-washer.jpg',
+        badge: 'MS / SS • 8.8 / 10.9',
+        image: 'images/nuts-bolts-washers.jpg',
         fallbackType: 'bolts',
         name: 'High-Tensile Hex Bolts, Nuts, Flat & Spring Washers',
-        spec: 'Full-thread and half-thread MS/SS hex bolts, heavy hex nuts, plain washers, and split lock washers in all metric & inch sizes.'
+        spec: 'Full range of MS, SS, and 8.8/10.9 grade high-tensile hex bolts, hex nuts, flat washers, and spring lock washers in metric & inch sizes.'
       },
-
-      // 6. WORKSHOP SPANNERS & HAND TOOLS (1 Item)
       {
-        id: 'double-open-spanner-set',
+        id: 'spanner-set',
         category: 'workshop-tools',
         categoryLabel: 'Workshop Spanners & Hand Tools',
-        brand: 'CHROME VANADIUM',
-        badge: '6mm to 32mm+ Sets',
-        image: 'images/double-open-spanner-set.jpg',
+        brand: 'WORKSHOP TOOLS',
+        badge: 'Chrome Vanadium Sets',
+        image: 'images/spanner-set.jpg',
         fallbackType: 'tools',
         name: 'Chrome Vanadium Double Open-End Spanner Sets',
-        spec: 'Drop-forged metric & SAE open-end wrench sets (6mm to 32mm+) for machine maintenance, tractor repair, and workshop service.'
+        spec: 'Drop-forged chrome vanadium steel double open-end spanners and workshop tool sets for heavy machinery maintenance.'
       }
     ];
 
-    // Generate subtle industrial background artwork for each tall carousel card in warm gold/amber wireframes
-    function getCategoryCardBackdropSVG(type, c1, c2) {
+    // Sector Backdrop Artwork for Carousel Cards
+    function getSectorCardBackdropSVG(type, c1, c2) {
       const patterns = {
         oil: `<circle cx="200" cy="220" r="140" stroke="#FDE68A" stroke-opacity="0.18" stroke-width="2" fill="none"/>
               <path d="M200 95 C200 95 275 185 275 235 A75 75 0 1 1 125 235 C125 185 200 95 200 95 Z" fill="#F59E0B" fill-opacity="0.18" stroke="#FDE68A" stroke-opacity="0.34" stroke-width="2"/>`,
@@ -1156,8 +1475,8 @@
         bolts: `<polygon points="200,105 295,160 295,270 200,325 105,270 105,160" stroke="#FDE68A" stroke-opacity="0.28" stroke-width="8" fill="none"/>
                 <circle cx="200" cy="215" r="46" stroke="#F59E0B" stroke-opacity="0.32" stroke-width="6" fill="none"/>`,
         tools: `<path d="M125 145 L275 295" stroke="#FDE68A" stroke-opacity="0.3" stroke-width="16" stroke-linecap="round"/>
-                <circle cx="120" cy="140" r="30" stroke="#F59E0B" stroke-opacity="0.38" stroke-width="8" fill="#14181D"/>
-                <circle cx="280" cy="300" r="30" stroke="#F59E0B" stroke-opacity="0.38" stroke-width="8" fill="#14181D"/>`
+                <circle cx="120" cy="140" r="30" stroke="#F59E0B" stroke-opacity="0.38" stroke-width="8" fill="#13161B"/>
+                <circle cx="280" cy="300" r="30" stroke="#F59E0B" stroke-opacity="0.38" stroke-width="8" fill="#13161B"/>`
       };
 
       return `
@@ -1182,140 +1501,134 @@
       `;
     }
 
-    // Crisp Illustrated Fallback Artwork for Product Cards if local images/ file isn't present yet
-    function getProductIllustrationSVG(type, brand, imagePath, productId) {
+    // Clean SVG Fallback if local photo hasn't been uploaded to images/ yet
+    function getProductIllustrationSVG(type, brand) {
       const icons = {
-        mill: `<circle cx="160" cy="68" r="30" fill="#14181D" stroke="#F59E0B" stroke-width="3"/>
+        mill: `<circle cx="160" cy="68" r="30" fill="#13161B" stroke="#F59E0B" stroke-width="3"/>
                <circle cx="160" cy="68" r="19" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 4"/>
                <circle cx="160" cy="68" r="7" fill="#F59E0B"/>`,
-        oil: `<rect x="136" y="38" width="48" height="60" rx="6" fill="#14181D" stroke="#F59E0B" stroke-width="2.5"/>
+        oil: `<rect x="136" y="38" width="48" height="60" rx="6" fill="#13161B" stroke="#F59E0B" stroke-width="2.5"/>
               <path d="M160 51 C160 51 170 63 170 69 A10 10 0 1 1 150 69 C150 63 160 51 160 51 Z" fill="#F59E0B"/>`,
-        bearing: `<circle cx="160" cy="68" r="30" fill="#14181D" stroke="#F59E0B" stroke-width="3"/>
+        bearing: `<circle cx="160" cy="68" r="30" fill="#13161B" stroke="#F59E0B" stroke-width="3"/>
                   <circle cx="160" cy="68" r="14" fill="#0B0D0F" stroke="#FBBF24" stroke-width="2.5"/>
                   <circle cx="160" cy="46" r="4" fill="#FBBF24"/><circle cx="182" cy="68" r="4" fill="#FBBF24"/>
                   <circle cx="160" cy="90" r="4" fill="#FBBF24"/><circle cx="138" cy="68" r="4" fill="#FBBF24"/>`,
-        generator: `<rect x="124" y="42" width="72" height="52" rx="8" fill="#14181D" stroke="#F59E0B" stroke-width="2.5"/>
+        generator: `<rect x="124" y="42" width="72" height="52" rx="8" fill="#13161B" stroke="#F59E0B" stroke-width="2.5"/>
                     <path d="M164 51 L150 69 H162 L156 85 L172 66 H160 Z" fill="#FBBF24"/>`,
-        bolts: `<polygon points="160,40 185,54 185,82 160,96 135,82 135,54" fill="#14181D" stroke="#F59E0B" stroke-width="3"/>
+        bolts: `<polygon points="160,40 185,54 185,82 160,96 135,82 135,54" fill="#13161B" stroke="#F59E0B" stroke-width="3"/>
                 <circle cx="160" cy="68" r="11" fill="#0B0D0F" stroke="#FBBF24" stroke-width="2"/>`,
         tools: `<line x1="132" y1="48" x2="188" y2="88" stroke="#F59E0B" stroke-width="7" stroke-linecap="round"/>
-                <circle cx="130" cy="46" r="11" fill="#14181D" stroke="#FBBF24" stroke-width="3"/>
-                <circle cx="190" cy="90" r="11" fill="#14181D" stroke="#FBBF24" stroke-width="3"/>`
+                <circle cx="130" cy="46" r="11" fill="#13161B" stroke="#FBBF24" stroke-width="3"/>
+                <circle cx="190" cy="90" r="11" fill="#13161B" stroke="#FBBF24" stroke-width="3"/>`
       };
 
       return `
-        <div class="w-full h-full bg-gradient-to-br from-[#1B2027] to-[#0F1216] flex flex-col items-center justify-center p-3 text-center">
-          <svg viewBox="0 0 320 112" class="w-full h-20">
+        <div class="w-full h-full bg-gradient-to-br from-[#1E242B] to-[#0B0D0F] flex flex-col items-center justify-center p-4 text-center">
+          <svg viewBox="0 0 320 112" class="w-full h-24">
             ${icons[type] || icons.mill}
           </svg>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-nas-skyLight">${brand}</span>
-          <span class="text-[10px] text-stone-400 font-mono mt-0.5 mb-2">${imagePath}</span>
-          <label class="cursor-pointer inline-flex items-center gap-1 text-[10px] font-bold bg-nas-sky/20 hover:bg-nas-sky text-nas-skyLight hover:text-[#0B0D0F] border border-nas-sky/50 px-2.5 py-1 rounded transition">
-            <span>📷 Load Photo</span>
-            <input type="file" accept="image/*" onchange="previewSingleLocalImage(event, '${productId}')" class="hidden" />
-          </label>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-nas-amberLight mt-1">${brand}</span>
         </div>
       `;
     }
 
-    function handleProductImgError(imgEl, fallbackType, brand, imagePath, productId) {
+    function handleProductImgError(imgEl, fallbackType, brand) {
       const container = imgEl.parentElement;
       if (container) {
-        container.innerHTML = getProductIllustrationSVG(fallbackType, brand, imagePath, productId);
+        container.innerHTML = getProductIllustrationSVG(fallbackType, brand);
       }
     }
 
-    // Track temporary session ObjectURLs when the user selects local photos to preview
-    const previewObjectUrls = {};
-    let activeMainCategory = 'all';
-    let activeDrawerCategory = 'all';
-
-    function previewSingleLocalImage(event, productId) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      previewObjectUrls[productId] = URL.createObjectURL(file);
-      renderMainProductGrid(activeMainCategory);
-      renderDrawerItems(activeDrawerCategory);
-    }
-
-    function previewBulkLocalImages(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-
-      files.forEach((file, idx) => {
-        const lowerName = file.name.toLowerCase();
-        // Match by filename keyword first, otherwise assign sequentially to remaining slots
-        let matched = catalogProducts.find(p => {
-          const base = p.image.replace('images/', '').replace('.jpg', '').toLowerCase();
-          return lowerName.includes(base) || lowerName.includes(p.id.toLowerCase());
-        });
-        if (!matched && catalogProducts[idx]) {
-          matched = catalogProducts[idx];
-        }
-        if (matched) {
-          previewObjectUrls[matched.id] = URL.createObjectURL(file);
-        }
-      });
-
-      renderMainProductGrid(activeMainCategory);
-      renderDrawerItems(activeDrawerCategory);
-
-      const toast = document.getElementById('toastNotification');
-      if (toast) {
-        toast.textContent = `Loaded ${files.length} photo(s) into the live preview!`;
-        toast.classList.remove('translate-y-24', 'opacity-0');
-        setTimeout(() => {
-          toast.classList.add('translate-y-24', 'opacity-0');
-        }, 3500);
-      }
+    function getWhatsAppProductUrl(item) {
+      const text =
+        `Hello National Auto Store (Mangalwara Bazaar, Pipariya), I want to enquire about:\n` +
+        `• Product: ${item.name}\n` +
+        `• Brand: ${item.brand}\n` +
+        `• Category: ${item.categoryLabel}\n\n` +
+        `Please share price and availability.`;
+      return `https://wa.me/917000131279?text=${encodeURIComponent(text)}`;
     }
 
     function createProductCardHTML(item) {
-      const imgSrc = previewObjectUrls[item.id] || item.image;
+      const waUrl = getWhatsAppProductUrl(item);
       return `
-        <div class="group border border-nas-stoneBorder hover:border-nas-sky rounded-xl overflow-hidden bg-white shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col">
-          <div class="relative h-52 bg-[#14181D] border-b border-nas-stoneBorder overflow-hidden">
+        <div class="group border border-nas-stoneBorder hover:border-nas-amber rounded-xl overflow-hidden bg-white shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col">
+          <!-- Clickable / Tappable Product Image with "Tap Image to Zoom" Badge -->
+          <div
+            onclick="openImageZoomModal('${item.id}')"
+            role="button"
+            tabindex="0"
+            aria-label="Tap image to zoom ${item.name}"
+            class="relative h-56 bg-white border-b border-nas-stoneBorder overflow-hidden cursor-zoom-in touch-manipulation"
+          >
             <img
-              src="${imgSrc}"
+              src="${item.image}"
               alt="${item.name}"
               loading="lazy"
-              onerror="handleProductImgError(this, '${item.fallbackType}', '${item.brand.replace(/'/g, "\\'")}', '${item.image}', '${item.id}')"
-              class="w-full h-full object-contain bg-white p-2 transition-transform duration-500 group-hover:scale-105"
+              onerror="handleProductImgError(this, '${item.fallbackType}', '${item.brand.replace(/'/g, "\\'")}')"
+              class="w-full h-full object-contain bg-white p-3 transition-transform duration-500 group-hover:scale-105"
             />
-            <span class="absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase tracking-wider bg-[#14181D]/90 text-nas-skyLight border border-nas-sky/40 px-2.5 py-1 rounded">
+            <span class="pointer-events-none absolute top-2.5 left-2.5 text-[10px] font-extrabold uppercase tracking-wider bg-[#13161B]/95 text-nas-amberLight border border-nas-amber/40 px-2.5 py-1 rounded">
               ${item.brand}
             </span>
-            <span class="absolute bottom-2.5 right-2.5 text-[10px] font-bold bg-nas-sky text-[#0B0D0F] px-2.5 py-0.5 rounded shadow">
+            <span class="pointer-events-none absolute top-2.5 right-2.5 text-[10px] font-bold bg-[#13161B]/85 text-[#FAF8F5] border border-white/15 px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+              <svg class="w-3 h-3 text-nas-amberLight" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
+              </svg>
+              <span>Tap Image to Zoom</span>
+            </span>
+            <span class="pointer-events-none absolute bottom-2.5 right-2.5 text-[10px] font-extrabold bg-nas-amber text-[#0B0D0F] px-2.5 py-0.5 rounded shadow">
               ${item.badge}
             </span>
           </div>
 
-          <div class="p-4 flex-1 flex flex-col justify-between">
+          <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
             <div>
-              <div class="text-[10px] font-bold uppercase tracking-wider text-nas-steel mb-1">${item.categoryLabel}</div>
-              <h4 class="text-sm sm:text-[15px] font-bold text-nas-navy group-hover:text-nas-steel transition leading-snug">${item.name}</h4>
-              <p class="text-xs text-stone-600 mt-2 leading-relaxed">${item.spec}</p>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-nas-amberDark mb-1">${item.categoryLabel}</div>
+              <h3 class="text-sm sm:text-[15.5px] font-extrabold text-nas-charcoal group-hover:text-nas-bronze transition leading-snug">
+                ${item.name}
+              </h3>
+              <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                ${item.spec}
+              </p>
             </div>
-            <div class="mt-4 pt-3 border-t border-nas-stoneBorder/70 flex items-center gap-2">
+
+            <div class="mt-4 pt-3.5 border-t border-nas-stoneBorder/80 flex items-center gap-2">
               <a
-                href="https://wa.me/917000131279?text=${encodeURIComponent(`Hello National Auto Store (Mangalwara Bazaar, Pipariya), I want to enquire about:\n• Product: ${item.name}\n• Brand: ${item.brand}\n• Category: ${item.categoryLabel}\n\nPlease share price and availability.`)}"
+                href="${waUrl}"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-[4px] bg-nas-sky hover:bg-nas-skyLight text-[#0B0D0F] text-xs font-bold transition"
+                class="tap-btn flex-1 inline-flex items-center justify-center gap-1.5 py-3 px-3.5 rounded-[5px] bg-[#16A34A] hover:bg-[#15803D] active:bg-[#15803D] text-white text-xs font-extrabold transition shadow-xs"
               >
-                <span>Enquire on WhatsApp (7000131279)</span>
+                <svg class="w-3.5 h-3.5 fill-current flex-shrink-0" viewBox="0 0 24 24">
+                  <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.32-1.66a11.86 11.86 0 005.74 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42z"/>
+                </svg>
+                <span>Enquire on WhatsApp</span>
               </a>
               <button
                 type="button"
-                onclick="closeCategoryDrawer(); openQuoteModal('${item.categoryLabel.replace(/'/g, "\\'")}', '${item.name.replace(/'/g, "\\'")}');"
-                class="py-2.5 px-3 rounded-[4px] border border-nas-navy/20 hover:bg-nas-navy hover:text-[#FAF8F5] text-nas-navy text-xs font-semibold transition"
+                onclick="openImageZoomModal('${item.id}')"
+                class="tap-btn inline-flex items-center justify-center py-3 px-3.5 rounded-[5px] border border-nas-charcoal/20 hover:bg-nas-charcoal hover:text-[#FAF8F5] text-nas-charcoal text-xs font-bold transition"
               >
-                Form
+                Zoom
               </button>
             </div>
           </div>
         </div>
       `;
+    }
+
+    let activeMainCategory = 'all';
+
+    function selectMainCategory(categoryId, btnEl) {
+      pauseSubCatScroll();
+      renderMainProductGrid(categoryId);
+      const targetBtn = btnEl || document.querySelector(`.main-tab-btn[data-main-tab="${categoryId}"]`);
+      if (targetBtn && targetBtn.scrollIntoView) {
+        targetBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+      setTimeout(resumeSubCatScroll, 4500);
     }
 
     function renderMainProductGrid(categoryId) {
@@ -1326,8 +1639,8 @@
       document.querySelectorAll('.main-tab-btn').forEach((btn) => {
         const isActive = btn.getAttribute('data-main-tab') === activeMainCategory;
         btn.className = isActive
-          ? 'main-tab-btn px-4 py-2 rounded-full text-xs font-bold bg-nas-navy text-white whitespace-nowrap transition'
-          : 'main-tab-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition';
+          ? 'tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-nas-charcoal text-white whitespace-nowrap shadow-xs transition'
+          : 'tap-btn main-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-charcoal border border-nas-stoneBorder whitespace-nowrap transition';
       });
 
       const filtered = activeMainCategory === 'all'
@@ -1337,44 +1650,96 @@
       gridEl.innerHTML = filtered.map(createProductCardHTML).join('');
     }
 
-    function handleProductImgError(imgEl, fallbackType, brand, imagePath) {
-      const container = imgEl.parentElement;
-      if (container) {
-        container.innerHTML = getProductIllustrationSVG(fallbackType, brand, imagePath);
-      }
+    // Continuous Sideways Auto-Scroll for Sub-Category Pill Bar
+    let subCatPaused = false;
+    let subCatDirection = 1;
+
+    function pauseSubCatScroll() {
+      subCatPaused = true;
     }
 
-    // Carousel State
+    function resumeSubCatScroll() {
+      subCatPaused = false;
+    }
+
+    function startSubCategoryAutoScroll() {
+      const scroller = document.getElementById('subCategoryScroller');
+      if (!scroller) return;
+
+      setInterval(() => {
+        if (subCatPaused) return;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        if (maxScroll <= 4) return;
+
+        scroller.scrollLeft += subCatDirection * 1;
+        if (scroller.scrollLeft >= maxScroll - 1) {
+          subCatDirection = -1;
+        } else if (scroller.scrollLeft <= 1) {
+          subCatDirection = 1;
+        }
+      }, 28);
+    }
+
+    // =====================================================================
+    // "OUR PRODUCTS" CAROUSEL LOGIC
+    // =====================================================================
     let currentSlideIndex = 0;
+    let carouselPaused = false;
+    let carouselTimer = null;
+
+    function pauseCarouselAuto() {
+      carouselPaused = true;
+    }
+
+    function resumeCarouselAuto() {
+      carouselPaused = false;
+    }
+
+    function startCarouselAutoScroll() {
+      if (carouselTimer) clearInterval(carouselTimer);
+      carouselTimer = setInterval(() => {
+        if (!carouselPaused) {
+          slideCarousel(1);
+        }
+      }, 4200);
+    }
+
+    function handleSectorCardSelect(categoryId) {
+      selectMainCategory(categoryId);
+      const catalogSection = document.getElementById('featured-catalog');
+      if (catalogSection) {
+        catalogSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
 
     function buildCarousel() {
       const track = document.getElementById('carouselTrack');
       if (!track) return;
 
-      const displayItems = [...productCategories, ...productCategories];
+      const displayItems = [...productSectors, ...productSectors];
 
-      track.innerHTML = displayItems.map((cat) => `
+      track.innerHTML = displayItems.map((sec) => `
         <div
-          onclick="openCategoryDrawer('${cat.id}')"
-          class="product-card flex-shrink-0 w-[82vw] sm:w-[46vw] lg:w-[29.5vw] max-w-[430px] shadow-md"
+          onclick="handleSectorCardSelect('${sec.id}')"
+          class="sector-card flex-shrink-0 w-[82vw] sm:w-[46vw] lg:w-[29.5vw] max-w-[430px] shadow-md"
         >
-          <div class="product-card-bg absolute inset-0">
-            ${getCategoryCardBackdropSVG(cat.iconType, cat.bgColors[0], cat.bgColors[1])}
+          <div class="sector-card-bg absolute inset-0">
+            ${getSectorCardBackdropSVG(sec.iconType, sec.bgColors[0], sec.bgColors[1])}
           </div>
-          <div class="absolute inset-0" style="background: ${cat.gradient};"></div>
+          <div class="absolute inset-0" style="background: ${sec.gradient};"></div>
           <div class="relative z-10 h-full flex flex-col items-center justify-center px-6 text-center">
-            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-nas-skyLight/90 bg-black/40 border border-nas-sky/30 px-3 py-1 rounded-full mb-3">
-              ${cat.count} ${cat.count === 1 ? 'Product Line' : 'Products'}
+            <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-nas-amberLight bg-black/50 border border-nas-amber/35 px-3 py-1 rounded-full mb-3">
+              ${sec.badgeText}
             </span>
-            <h3 class="product-card-title text-2xl sm:text-[27px] font-bold text-[#FAF8F5] tracking-[-0.01em] leading-snug drop-shadow">
-              ${cat.title}
+            <h3 class="sector-card-title text-2xl sm:text-[27px] font-extrabold text-[#FAF8F5] tracking-[-0.01em] leading-snug drop-shadow">
+              ${sec.title}
             </h3>
-            <div class="product-card-cta mt-3 flex flex-col items-center gap-2">
-              <p class="text-xs text-amber-100/90 max-w-[260px] leading-relaxed">
-                ${cat.subtitle}
+            <div class="sector-card-cta mt-3 flex flex-col items-center gap-2.5">
+              <p class="text-xs text-amber-100/90 max-w-[270px] leading-relaxed">
+                ${sec.subtitle}
               </p>
-              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0B0D0F] bg-nas-sky px-3.5 py-1.5 rounded-full shadow">
-                <span>View Products &amp; Specs</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0B0D0F] bg-nas-amber px-4 py-2 rounded-full shadow">
+                <span>View Spares</span>
                 <span>→</span>
               </span>
             </div>
@@ -1386,7 +1751,7 @@
     }
 
     function getCardStepWidth() {
-      const firstCard = document.querySelector('#carouselTrack .product-card');
+      const firstCard = document.querySelector('#carouselTrack .sector-card');
       if (!firstCard) return 420;
       return firstCard.offsetWidth + 24;
     }
@@ -1404,14 +1769,14 @@
       track.style.transform = `translateX(${translateX}px)`;
 
       if (progressBar) {
-        const totalSlides = productCategories.length;
+        const totalSlides = productSectors.length;
         const progressPercent = (((currentSlideIndex % totalSlides) + 1) / totalSlides) * 100;
         progressBar.style.width = `${Math.max(20, progressPercent)}%`;
       }
     }
 
     function slideCarousel(direction) {
-      const total = productCategories.length;
+      const total = productSectors.length;
       currentSlideIndex = (currentSlideIndex + direction + total) % total;
       updateCarouselPosition(true);
     }
@@ -1427,123 +1792,137 @@
       }
     });
 
-    // Slide-Over Drawer for Full 15-Product Catalog & Photo Filenames Guide
-    function openCategoryDrawer(categoryId) {
-      const drawer = document.getElementById('categoryDrawer');
-      const backdrop = document.getElementById('categoryDrawerBackdrop');
-      if (!drawer || !backdrop) return;
+    // =====================================================================
+    // FULL-SCREEN CLICK-TO-ZOOM IMAGE LIGHTBOX (DESKTOP & TOUCH PAN)
+    // =====================================================================
+    let zoomScale = 1;
+    let panX = 0;
+    let panY = 0;
+    let isDraggingZoom = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
 
-      backdrop.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        drawer.classList.remove('translate-x-full');
-      });
-      renderDrawerItems(categoryId || 'all');
-    }
-
-    function closeCategoryDrawer() {
-      const drawer = document.getElementById('categoryDrawer');
-      const backdrop = document.getElementById('categoryDrawerBackdrop');
-      if (!drawer || !backdrop) return;
-
-      drawer.classList.add('translate-x-full');
-      setTimeout(() => {
-        backdrop.classList.add('hidden');
-      }, 300);
-    }
-
-    function renderDrawerItems(categoryId) {
-      activeDrawerCategory = categoryId || 'all';
-      const eyebrowEl = document.getElementById('drawerCategoryEyebrow');
-      const titleEl = document.getElementById('drawerCategoryTitle');
-      const gridEl = document.getElementById('drawerItemsGrid');
-      if (!eyebrowEl || !titleEl || !gridEl) return;
-
-      document.querySelectorAll('.drawer-tab-btn').forEach((btn) => {
-        const isActive = btn.getAttribute('data-tab') === categoryId;
-        if (categoryId === 'photo-guide' && btn.getAttribute('data-tab') === 'photo-guide') {
-          btn.className = 'drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nas-sky text-[#0B0D0F] whitespace-nowrap transition';
-        } else if (btn.getAttribute('data-tab') === 'photo-guide') {
-          btn.className = 'drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-300 whitespace-nowrap transition';
-        } else if (isActive) {
-          btn.className = 'drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-nas-navy text-white whitespace-nowrap transition';
-        } else {
-          btn.className = 'drawer-tab-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-stone-700 hover:text-nas-navy border border-nas-stoneBorder whitespace-nowrap transition';
-        }
-      });
-
-      if (categoryId === 'photo-guide') {
-        eyebrowEl.textContent = 'HOSTING SETUP CHECKLIST • 15 PRODUCT IMAGES';
-        titleEl.textContent = 'Photo Filenames Guide (images/ Folder)';
-        gridEl.className = 'flex-1 overflow-y-auto p-6 sm:p-8 block space-y-5';
-
-        gridEl.innerHTML = `
-          <div class="bg-white border border-nas-stoneBorder rounded-xl p-5 shadow-xs">
-            <h4 class="text-base font-bold text-nas-navy">How to Display Your 15 Product Photos Live</h4>
-            <p class="text-xs sm:text-sm text-stone-600 mt-1.5 leading-relaxed">
-              Create a folder named <code class="px-1.5 py-0.5 rounded bg-nas-stoneCard font-mono text-nas-steel font-bold">images</code> right next to <code class="px-1.5 py-0.5 rounded bg-nas-stoneCard font-mono text-nas-navy font-bold">index.html</code>, save your 15 photos using the exact filenames below, and upload the main folder to <strong>Netlify Drop</strong> or <strong>Cloudflare Pages</strong>. Until a photo file is placed in <code class="font-mono">images/</code>, the website automatically shows a clean illustrated fallback card.
-            </p>
-          </div>
-
-          <div class="bg-white border border-nas-stoneBorder rounded-xl overflow-hidden shadow-xs">
-            <div class="px-5 py-3 bg-[#14181D] text-[#FAF8F5] text-xs font-bold uppercase tracking-wider flex items-center justify-between">
-              <span># • Product Name</span>
-              <span>Exact Filename in images/</span>
-            </div>
-            <div class="divide-y divide-nas-stoneBorder">
-              ${catalogProducts.map((item, idx) => `
-                <div class="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-nas-stoneCard/60 transition">
-                  <div>
-                    <div class="text-xs font-bold text-nas-navy">${idx + 1}. ${item.name}</div>
-                    <div class="text-[11px] text-stone-500">${item.categoryLabel}</div>
-                  </div>
-                  <code class="self-start sm:self-auto text-xs font-mono font-bold text-nas-steel bg-amber-50 border border-amber-200 px-2.5 py-1 rounded">
-                    ${item.image}
-                  </code>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-        return;
+    function applyZoomTransform() {
+      const img = document.getElementById('zoomTargetImg');
+      const label = document.getElementById('zoomLevelLabel');
+      const viewport = document.getElementById('zoomViewport');
+      if (!img) return;
+      img.style.transform = `translate(${panX}px, ${panY}px) scale(${zoomScale})`;
+      if (label) label.textContent = `${Math.round(zoomScale * 100)}%`;
+      if (viewport) {
+        viewport.style.cursor = zoomScale > 1 ? (isDraggingZoom ? 'grabbing' : 'grab') : 'zoom-in';
       }
-
-      gridEl.className = 'flex-1 overflow-y-auto p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-5';
-
-      const matchedCat = productCategories.find(c => c.id === categoryId);
-      eyebrowEl.textContent = matchedCat
-        ? `${matchedCat.title.toUpperCase()} • ${matchedCat.count} ${matchedCat.count === 1 ? 'ITEM' : 'ITEMS'}`
-        : 'COMPLETE CATALOG • ALL 15 PRODUCTS';
-      titleEl.textContent = matchedCat ? matchedCat.title : 'All 15 Catalog Products';
-
-      const filteredProducts = categoryId === 'all'
-        ? catalogProducts
-        : catalogProducts.filter(item => item.category === categoryId);
-
-      gridEl.innerHTML = filteredProducts.map(createProductCardHTML).join('');
     }
+
+    function openImageZoomModal(productId) {
+      const item = catalogProducts.find(p => p.id === productId);
+      const modal = document.getElementById('imageZoomModal');
+      const img = document.getElementById('zoomTargetImg');
+      if (!item || !modal || !img) return;
+
+      document.getElementById('zoomProductBrand').textContent = `${item.brand} • ${item.categoryLabel}`;
+      document.getElementById('zoomProductTitle').textContent = item.name;
+      document.getElementById('zoomProductSpec').textContent = item.spec;
+      document.getElementById('zoomWhatsAppLink').href = getWhatsAppProductUrl(item);
+
+      img.src = item.image;
+      img.alt = item.name;
+
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyZoomTransform();
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeImageZoomModal() {
+      const modal = document.getElementById('imageZoomModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function adjustZoom(delta) {
+      zoomScale = Math.min(3.5, Math.max(1, +(zoomScale + delta).toFixed(2)));
+      if (zoomScale === 1) {
+        panX = 0;
+        panY = 0;
+      }
+      applyZoomTransform();
+    }
+
+    function toggleClickZoom(e) {
+      e.stopPropagation();
+      if (zoomScale === 1) {
+        zoomScale = 2.2;
+      } else {
+        zoomScale = 1;
+        panX = 0;
+        panY = 0;
+      }
+      applyZoomTransform();
+    }
+
+    function resetZoom() {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      applyZoomTransform();
+    }
+
+    function handleZoomWheel(e) {
+      e.preventDefault();
+      adjustZoom(e.deltaY < 0 ? 0.3 : -0.3);
+    }
+
+    function startZoomDrag(e) {
+      if (zoomScale <= 1) return;
+      isDraggingZoom = true;
+      dragStartX = e.clientX - panX;
+      dragStartY = e.clientY - panY;
+      applyZoomTransform();
+    }
+
+    function onZoomDrag(e) {
+      if (!isDraggingZoom) return;
+      panX = e.clientX - dragStartX;
+      panY = e.clientY - dragStartY;
+      applyZoomTransform();
+    }
+
+    function startTouchZoomDrag(e) {
+      if (zoomScale <= 1 || !e.touches || e.touches.length !== 1) return;
+      isDraggingZoom = true;
+      dragStartX = e.touches[0].clientX - panX;
+      dragStartY = e.touches[0].clientY - panY;
+    }
+
+    function onTouchZoomDrag(e) {
+      if (!isDraggingZoom || !e.touches || e.touches.length !== 1) return;
+      e.preventDefault();
+      panX = e.touches[0].clientX - dragStartX;
+      panY = e.touches[0].clientY - dragStartY;
+      applyZoomTransform();
+    }
+
+    function endZoomDrag() {
+      if (!isDraggingZoom) return;
+      isDraggingZoom = false;
+      applyZoomTransform();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeImageZoomModal();
+        closeQuoteModal();
+      }
+    });
 
     // =====================================================================
-    // WHATSAPP API HELPER & QUOTE MODAL
+    // QUICK WHATSAPP INQUIRY MODAL & MOBILE MENU
     // =====================================================================
     const STORE_WHATSAPP_NUMBER = '917000131279';
-
-    function sendEnquiryViaWhatsApp() {
-      const name = document.getElementById('enquiryNameInput').value.trim() || 'Customer';
-      const phone = document.getElementById('enquiryPhoneInput').value.trim();
-      const category = document.getElementById('quoteCategorySelect').value;
-      const details = document.getElementById('enquiryDetailsInput').value.trim() || 'Please share product details and availability.';
-
-      const message =
-        `Hello National Auto Store (Mangalwara Bazaar, Pipariya, MP),\n\n` +
-        `*New Product Enquiry*\n` +
-        `• Name: ${name}\n` +
-        (phone ? `• Phone: ${phone}\n` : '') +
-        `• Category: ${category}\n` +
-        `• Requirement: ${details}`;
-
-      const whatsappUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    }
 
     function openQuoteModal(preselectCategory, prefillProduct) {
       const modal = document.getElementById('quoteModal');
@@ -1558,8 +1937,7 @@
         }
       }
       if (prefillProduct) {
-        const detailsInput = document.getElementById('enquiryDetailsInput');
-        detailsInput.value = `Enquiring about: ${prefillProduct} — Please share rate & availability.`;
+        document.getElementById('enquiryDetailsInput').value = `Enquiring about: ${prefillProduct} — Please share rate & availability.`;
       }
       modal.classList.remove('hidden');
     }
@@ -1571,15 +1949,21 @@
 
     function handleQuoteSubmit(e) {
       e.preventDefault();
+      const name = document.getElementById('enquiryNameInput').value.trim() || 'Customer';
+      const phone = document.getElementById('enquiryPhoneInput').value.trim();
+      const category = document.getElementById('quoteCategorySelect').value;
+      const details = document.getElementById('enquiryDetailsInput').value.trim() || 'Please share product details and availability.';
+
+      const message =
+        `Hello National Auto Store (Mangalwara Bazaar, Pipariya, MP),\n\n` +
+        `*New Product Enquiry*\n` +
+        `• Name: ${name}\n` +
+        (phone ? `• Phone: ${phone}\n` : '') +
+        `• Category: ${category}\n` +
+        `• Requirement: ${details}`;
+
       closeQuoteModal();
-      e.target.reset();
-      const toast = document.getElementById('toastNotification');
-      if (toast) {
-        toast.classList.remove('translate-y-24', 'opacity-0');
-        setTimeout(() => {
-          toast.classList.add('translate-y-24', 'opacity-0');
-        }, 3500);
-      }
+      window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     }
 
     function toggleMobileMenu() {
@@ -1587,15 +1971,51 @@
       if (nav) nav.classList.toggle('hidden');
     }
 
-    // Initialize on Page Load
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', () => {
-        buildCarousel();
-        renderMainProductGrid('all');
-      });
-    } else {
+    // =====================================================================
+    // FOOTER MAP MODE SWITCHER & INTERACTIVE MP CITY HUB INSPECTOR
+    // =====================================================================
+    function switchFooterMapMode(mode) {
+      const topoPanel = document.getElementById('topoMapPanel');
+      const livePanel = document.getElementById('liveMapPanel');
+      const topoBtn = document.getElementById('tabTopoMapBtn');
+      const liveBtn = document.getElementById('tabLiveMapBtn');
+      if (!topoPanel || !livePanel) return;
+
+      if (mode === 'live') {
+        topoPanel.classList.add('hidden');
+        livePanel.classList.remove('hidden');
+        liveBtn.className = 'tap-btn !min-h-[38px] px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-nas-amber text-[#0B0D0F] transition';
+        topoBtn.className = 'tap-btn !min-h-[38px] px-3.5 py-1.5 rounded-md text-xs font-semibold text-stone-300 hover:text-white transition';
+      } else {
+        livePanel.classList.add('hidden');
+        topoPanel.classList.remove('hidden');
+        topoBtn.className = 'tap-btn !min-h-[38px] px-3.5 py-1.5 rounded-md text-xs font-extrabold bg-nas-amber text-[#0B0D0F] transition';
+        liveBtn.className = 'tap-btn !min-h-[38px] px-3.5 py-1.5 rounded-md text-xs font-semibold text-stone-300 hover:text-white transition';
+      }
+    }
+
+    function selectMapHub(cityName, distanceText, supplyNote) {
+      const infoEl = document.getElementById('mapHubInfo');
+      if (!infoEl) return;
+      infoEl.innerHTML = `
+        <span class="font-bold text-nas-amberLight">${cityName}</span>
+        <span class="text-stone-300"> &bull; ${distanceText}</span>
+        <span class="text-stone-400"> &bull; ${supplyNote}</span>
+      `;
+    }
+
+    // Initialize Storefront on Load
+    function initStorefront() {
       buildCarousel();
       renderMainProductGrid('all');
+      startSubCategoryAutoScroll();
+      startCarouselAutoScroll();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initStorefront);
+    } else {
+      initStorefront();
     }
   </script>
 </body>
