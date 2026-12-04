@@ -250,12 +250,12 @@
 
       <!-- Action Controls: DB Status Badge, Estimate Basket, Owner Admin -->
       <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-        <!-- Live Backend Status Pill (Tapping opens Server URL config) -->
+        <!-- Live Backend Status Pill (Tapping checks or wakes live database connection) -->
         <button
           type="button"
           id="dbStatusBadge"
-          onclick="openAdminDrawer('settings')"
-          title="Tap to configure or wake Render Backend API Server"
+          onclick="reconnectBackendManually()"
+          title="Tap to check or wake live database connection"
           class="tap-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-bold border border-amberforge-500/40 bg-amberforge-500/15 text-amberforge-400"
         >
           <span id="dbStatusDot" class="w-2 h-2 rounded-full bg-amberforge-400 animate-pulse flex-shrink-0"></span>
@@ -982,38 +982,6 @@
         </button>
       </div>
 
-      <!-- Configurable Backend Server URL Bar (Always Accessible) -->
-      <div class="mt-4 p-4 rounded-2xl bg-obsidian-900 border border-amberforge-500/30 space-y-2">
-        <label for="backendUrlInput" class="block text-[11px] font-bold uppercase tracking-wider text-amberforge-400">
-          Backend API Server URL (Render Cloud Default or Custom)
-        </label>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input
-            type="url"
-            id="backendUrlInput"
-            placeholder="https://national-auto-backend.onrender.com"
-            class="flex-1 min-h-[48px] px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 font-code text-xs text-white focus:outline-none focus:border-amberforge-500"
-          />
-          <button
-            type="button"
-            onclick="saveBackendBaseUrl()"
-            class="tap-btn px-5 py-2.5 rounded-xl bg-amberforge-500 text-obsidian-950 font-extrabold text-xs uppercase tracking-wider"
-          >
-            Wake / Reconnect
-          </button>
-          <button
-            type="button"
-            onclick="resetBackendBaseUrl()"
-            class="tap-btn px-4 py-2.5 rounded-xl bg-obsidian-800 border border-white/15 text-stone-200 font-bold text-xs"
-          >
-            Reset Default
-          </button>
-        </div>
-        <p class="text-[11px] text-stone-400">
-          Connected default: <code class="font-code text-stone-200">https://national-auto-backend.onrender.com</code>. Free Render instances wake up in ~25–30s after inactivity.
-        </p>
-      </div>
-
       <!-- Unauthenticated View: JWT Login Form -->
       <div id="adminLoginSection" class="mt-6 p-5 sm:p-6 rounded-2xl bg-obsidian-900 border border-white/10">
         <h3 class="text-lg font-bold text-white">Owner Login (JWT Authentication)</h3>
@@ -1242,7 +1210,6 @@
     // =====================================================================
     const DEFAULT_API_URL = 'https://national-auto-backend.onrender.com';
     const STORE_WHATSAPP_NUMBER = '917000131279';
-    const STORAGE_KEY_API = 'nas_backend_api_url';
     const STORAGE_KEY_TOKEN = 'nas_admin_jwt_token';
     const STORAGE_KEY_BASKET = 'nas_estimate_basket';
 
@@ -1265,14 +1232,14 @@
         price: 11800,
         in_stock: true,
         image: 'images/olva-1-5hp.jpg',
-        altSlugs: ['olva-1.5hp']
+        altSlugs: ['olva-1.5hp', 'olva-15hp']
       },
       {
         id: 3,
         name: 'Laxmi 16" Commercial Flour Mill',
         category: 'flour-mills',
         brand: 'Laxmi',
-        price: 24500,
+        price: 22500,
         in_stock: true,
         image: 'images/laxmi-16.jpg',
         altSlugs: ['laxmi-16-inch']
@@ -1282,20 +1249,20 @@
         name: 'Choyal Vertical Commercial Flour Mill',
         category: 'flour-mills',
         brand: 'Choyal',
-        price: 32000,
+        price: 26000,
         in_stock: true,
         image: 'images/choyal-vertical.jpg',
-        altSlugs: []
+        altSlugs: ['choyal-vertical-mill']
       },
       {
         id: 5,
         name: 'Choyal Horizontal Flour Mill',
         category: 'flour-mills',
         brand: 'Choyal',
-        price: 29500,
+        price: 24500,
         in_stock: true,
         image: 'images/choyal-horizontal.jpg',
-        altSlugs: []
+        altSlugs: ['choyal-horizontal-mill']
       },
       {
         id: 6,
@@ -1305,11 +1272,11 @@
         price: 2800,
         in_stock: true,
         image: 'images/choyal-stones.jpg',
-        altSlugs: ['emery-stones']
+        altSlugs: ['emery-stones', 'ses-stones']
       },
       {
         id: 7,
-        name: 'Castrol EDGE 0W-40 (1L)',
+        name: 'Castrol EDGE 0W-40 Engine Oil (1L)',
         category: 'oils',
         brand: 'Castrol',
         price: 1150,
@@ -1319,7 +1286,7 @@
       },
       {
         id: 8,
-        name: 'Veedol Tractol 20W-40 (10L)',
+        name: 'Veedol Tractol 20W-40 Tractor Oil (10L)',
         category: 'oils',
         brand: 'Veedol',
         price: 3350,
@@ -1332,7 +1299,7 @@
         name: 'HP Enklo 68 Hydraulic Oil',
         category: 'oils',
         brand: 'HP Lubricants',
-        price: 4200,
+        price: 2400,
         in_stock: true,
         image: 'images/hp-enklo-68.jpg',
         altSlugs: ['hp-enklo']
@@ -1349,87 +1316,72 @@
       },
       {
         id: 11,
-        name: 'Bajaj-M Diesel Generator Set',
+        name: 'Bajaj-M Diesel Generator Set & Alternator',
         category: 'generators',
         brand: 'Bajaj-M',
-        price: 54000,
+        price: 38500,
         in_stock: true,
         image: 'images/bajaj-generator.jpg',
-        altSlugs: ['bajaj-m-generator']
+        altSlugs: ['bajaj-m-genset']
       },
       {
         id: 12,
         name: 'Diesel Engine Piston, Liner & Ring Kits',
         category: 'generators',
-        brand: 'OEM Spares',
-        price: 3650,
+        brand: 'Fieldmarshal / Lister',
+        price: 2650,
         in_stock: true,
         image: 'images/piston-liner-kit.jpg',
-        altSlugs: ['piston-kit']
+        altSlugs: ['piston-liner']
       },
       {
         id: 13,
-        name: 'Cylinder Head, Valves & Con-Rod Kit',
+        name: 'Cylinder Head, Valves & Con-Rod Overhaul Kit',
         category: 'generators',
-        brand: 'OEM Spares',
-        price: 4900,
-        in_stock: false,
+        brand: 'Kirloskar / Lister Type',
+        price: 3900,
+        in_stock: true,
         image: 'images/engine-overhaul-kit.jpg',
-        altSlugs: ['cylinder-head-kit']
+        altSlugs: ['overhaul-kit']
       },
       {
         id: 14,
         name: 'High-Tensile Hex Bolts, Nuts & Washers',
         category: 'fasteners',
-        brand: '8.8 / 10.9 Grade',
-        price: 320,
+        brand: 'Unbrako / TVS',
+        price: 180,
         in_stock: true,
         image: 'images/nuts-bolts-washers.jpg',
-        altSlugs: ['hex-bolts']
+        altSlugs: ['hex-bolt-nut-washer']
       },
       {
         id: 15,
         name: 'Chrome Vanadium Double Open-End Spanners',
         category: 'tools',
-        brand: 'Cr-V Tools',
-        price: 890,
+        brand: 'Taparia / Venus',
+        price: 650,
         in_stock: true,
         image: 'images/spanner-set.jpg',
-        altSlugs: ['spanners-set']
+        altSlugs: ['spanners-set', 'double-open-spanner-set']
       }
     ];
 
-    // Runtime Application State (Auto-migrate any legacy localhost URL to Render cloud default)
-    let savedApiRaw = (localStorage.getItem(STORAGE_KEY_API) || '').trim().replace(/\/+$/, '');
-    if (!savedApiRaw || savedApiRaw.includes('localhost') || savedApiRaw.includes('127.0.0.1')) {
-      savedApiRaw = DEFAULT_API_URL;
-      localStorage.setItem(STORAGE_KEY_API, DEFAULT_API_URL);
-    }
-
-    let backendApiUrl = savedApiRaw;
+    // Runtime Application State (Connected silently to Render Cloud API)
+    const backendApiUrl = DEFAULT_API_URL;
     let adminJwtToken = localStorage.getItem(STORAGE_KEY_TOKEN) || '';
     let activeCategory = 'all';
     let activeSearchQuery = '';
-    let isBackendOnline = false;
-    let currentRenderedProducts = [...DEFAULT_FALLBACK_PRODUCTS];
+    let isBackendLive = false;
+    let currentCatalogProducts = [...DEFAULT_FALLBACK_PRODUCTS];
+    let estimateBasket = loadBasketFromStorage();
     let searchDebounceTimer = null;
-    let coldStartRetryTimers = [];
-
-    let estimateBasket = [];
-    try {
-      const parsedBasket = JSON.parse(localStorage.getItem(STORAGE_KEY_BASKET) || '[]');
-      if (Array.isArray(parsedBasket)) {
-        estimateBasket = parsedBasket;
-      }
-    } catch (e) {
-      estimateBasket = [];
-    }
+    let coldStartTimers = [];
 
     // =====================================================================
-    // 2. UTILITY HELPERS (TOASTS, FORMATTING, ESCAPING)
+    // 2. NON-BLOCKING TOAST NOTIFICATIONS & HTML ESCAPING
     // =====================================================================
-    function escapeHtml(value) {
-      return String(value ?? '')
+    function escapeHtml(str) {
+      return String(str ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -1437,50 +1389,113 @@
         .replace(/'/g, '&#39;');
     }
 
-    function formatINR(amount) {
-      const num = Number(amount) || 0;
-      return '₹' + num.toLocaleString('en-IN');
-    }
-
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       if (!container) return;
 
       const styles = {
-        success: 'bg-obsidian-950 text-emerald-300 border-emerald-500/50',
-        error: 'bg-obsidian-950 text-red-300 border-red-500/50',
-        info: 'bg-obsidian-950 text-amberforge-400 border-amberforge-500/50'
+        success: 'bg-obsidian-950 border-emerald-500 text-emerald-300',
+        error: 'bg-obsidian-950 border-red-500 text-red-300',
+        info: 'bg-obsidian-950 border-amberforge-500 text-amberforge-300'
       };
 
       const toast = document.createElement('div');
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-bold shadow-xl transition-opacity duration-300 ${styles[type] || styles.info}`;
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs font-bold shadow-2xl transition-all duration-300 ${styles[type] || styles.info}`;
       toast.textContent = message;
       container.appendChild(toast);
 
       setTimeout(() => {
         toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
         setTimeout(() => toast.remove(), 300);
-      }, 3600);
+      }, 3400);
     }
 
-    function updateDbStatusBadge(online, waking = false) {
+    // =====================================================================
+    // 3. SMART AUTO-DETECT IMAGE LOADER (.jpg, .png, .jpeg, uppercase, alts)
+    // =====================================================================
+    function buildImageCandidates(product) {
+      const raw = (product && product.image ? String(product.image) : '').trim();
+      if (!raw) return [];
+      if (/^https?:\/\//i.test(raw)) {
+        return [raw];
+      }
+
+      const exts = ['jpg', 'png', 'jpeg', 'JPG', 'PNG', 'JPEG', 'webp'];
+      const baseNoExt = raw.replace(/\.[a-zA-Z0-9]+$/, '');
+      const slugs = [baseNoExt];
+
+      if (product && Array.isArray(product.altSlugs)) {
+        product.altSlugs.forEach((alt) => {
+          slugs.push(`images/${alt.replace(/^images\//i, '').replace(/\.[a-zA-Z0-9]+$/, '')}`);
+        });
+      }
+
+      const candidates = [raw];
+      slugs.forEach((slug) => {
+        exts.forEach((ext) => {
+          const url = `${slug}.${ext}`;
+          if (!candidates.includes(url)) candidates.push(url);
+        });
+      });
+
+      return candidates;
+    }
+
+    function handleProductImgError(imgEl) {
+      const pid = Number(imgEl.dataset.productId);
+      const product =
+        currentCatalogProducts.find((p) => Number(p.id) === pid) ||
+        DEFAULT_FALLBACK_PRODUCTS.find((p) => Number(p.id) === pid);
+
+      if (!imgEl._candidates) {
+        imgEl._candidates = buildImageCandidates(product);
+        imgEl._attemptIndex = 0;
+      }
+
+      imgEl._attemptIndex += 1;
+      if (imgEl._attemptIndex < imgEl._candidates.length) {
+        imgEl.src = imgEl._candidates[imgEl._attemptIndex];
+        return;
+      }
+
+      const wrapper = imgEl.parentElement;
+      if (wrapper) {
+        wrapper.innerHTML = `
+          <div class="w-full h-full flex flex-col items-center justify-center bg-stonewarm-100 text-stone-500 p-4 text-center">
+            <svg class="w-10 h-10 text-amberforge-600 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span class="text-[11px] font-bold text-obsidian-950">${escapeHtml(product ? product.brand : 'National Auto')}</span>
+            <span class="text-[10px] text-stone-500">Counter Stock Available</span>
+          </div>
+        `;
+      }
+    }
+
+    // =====================================================================
+    // 4. BACKEND CONNECTION, COLD-START RETRIES & CATALOG RENDERER
+    // =====================================================================
+    function updateDbStatusBadge(live, waking = false) {
+      isBackendLive = live;
       const badge = document.getElementById('dbStatusBadge');
       const dot = document.getElementById('dbStatusDot');
       const textDesktop = document.getElementById('dbStatusText');
       const textMobile = document.getElementById('dbStatusTextMobile');
       if (!badge || !dot || !textDesktop || !textMobile) return;
 
-      if (online) {
+      if (live) {
         badge.className =
           'tap-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-bold border border-emerald-500/40 bg-emerald-500/15 text-emerald-300';
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0';
         textDesktop.textContent = 'Live DB Connected';
-        textMobile.textContent = 'Live';
+        textMobile.textContent = 'Live DB';
       } else if (waking) {
         badge.className =
           'tap-btn inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] font-bold border border-amberforge-500/40 bg-amberforge-500/15 text-amberforge-400';
         dot.className = 'w-2 h-2 rounded-full bg-amberforge-400 animate-pulse flex-shrink-0';
-        textDesktop.textContent = 'Waking Render Cloud...';
+        textDesktop.textContent = 'Waking Cloud API...';
         textMobile.textContent = 'Waking';
       } else {
         badge.className =
@@ -1491,81 +1506,12 @@
       }
     }
 
-    // =====================================================================
-    // 3. SMART AUTO-DETECT IMAGE LOADER (CLOUDINARY URLS & GITHUB EXTENSIONS)
-    // =====================================================================
-    function buildFallbackSvgDataUri(label) {
-      const safeLabel = String(label || 'National Auto Store').slice(0, 26);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280" viewBox="0 0 400 280">
-        <rect width="400" height="280" fill="#181B20"/>
-        <circle cx="200" cy="118" r="42" fill="none" stroke="#F59E0B" stroke-width="6" stroke-dasharray="10 6"/>
-        <circle cx="200" cy="118" r="14" fill="#FBBF24"/>
-        <text x="200" y="192" text-anchor="middle" fill="#F8F7F4" font-family="sans-serif" font-size="14" font-weight="700">${safeLabel}</text>
-        <text x="200" y="214" text-anchor="middle" fill="#A8A29E" font-family="monospace" font-size="11">NATIONAL AUTO STORE PIPARIYA</text>
-      </svg>`;
-      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
-    }
-
-    function smartLoadProductImage(imgEl, rawPath, altSlugs = []) {
-      const cleanPath = String(rawPath || '').trim();
-      const productTitle = imgEl.getAttribute('alt') || 'Spare Part';
-
-      if (!cleanPath) {
-        imgEl.src = buildFallbackSvgDataUri(productTitle);
-        return;
-      }
-
-      // Direct external URL (e.g., Cloudinary https://res.cloudinary.com/...)
-      if (/^https?:\/\//i.test(cleanPath)) {
-        imgEl.onerror = () => {
-          imgEl.onerror = null;
-          imgEl.src = buildFallbackSvgDataUri(productTitle);
-        };
-        imgEl.src = cleanPath;
-        return;
-      }
-
-      // Local relative GitHub Pages asset: auto-detect .jpg / .png / .jpeg / uppercase variants
-      const withoutExt = cleanPath.replace(/\.(jpg|jpeg|png|webp)$/i, '');
-      const dirPrefix = withoutExt.includes('/') ? withoutExt.slice(0, withoutExt.lastIndexOf('/') + 1) : 'images/';
-      const baseSlug = withoutExt.includes('/') ? withoutExt.slice(withoutExt.lastIndexOf('/') + 1) : withoutExt;
-
-      const candidateSlugs = [baseSlug, ...(Array.isArray(altSlugs) ? altSlugs : [])];
-      const extensions = ['.jpg', '.png', '.jpeg', '.webp', '.JPG', '.PNG', '.JPEG'];
-      const candidateUrls = [cleanPath];
-
-      candidateSlugs.forEach((slug) => {
-        extensions.forEach((ext) => {
-          const candidate = `${dirPrefix}${slug}${ext}`;
-          if (!candidateUrls.includes(candidate)) {
-            candidateUrls.push(candidate);
-          }
-        });
-      });
-
-      let attemptIndex = 0;
-      imgEl.onerror = () => {
-        attemptIndex += 1;
-        if (attemptIndex < candidateUrls.length) {
-          imgEl.src = candidateUrls[attemptIndex];
-        } else {
-          imgEl.onerror = null;
-          imgEl.src = buildFallbackSvgDataUri(productTitle);
-        }
-      };
-
-      imgEl.src = candidateUrls[0];
-    }
-
-    // =====================================================================
-    // 4. LIVE CATALOG FETCHING, SEARCHING & CARD RENDERING
-    // =====================================================================
-    function filterFallbackProducts(category, query) {
+    function filterLocalFallbackProducts() {
       return DEFAULT_FALLBACK_PRODUCTS.filter((item) => {
-        const matchesCat = !category || category === 'all' || item.category === category;
+        const matchesCat = activeCategory === 'all' || item.category === activeCategory;
         if (!matchesCat) return false;
-        if (!query || query.trim() === '') return true;
-        const q = query.trim().toLowerCase();
+        if (!activeSearchQuery) return true;
+        const q = activeSearchQuery.toLowerCase();
         return (
           item.name.toLowerCase().includes(q) ||
           item.brand.toLowerCase().includes(q) ||
@@ -1576,93 +1522,84 @@
 
     async function fetchAndRenderProducts() {
       const params = new URLSearchParams();
-      if (activeCategory && activeCategory !== 'all') {
-        params.set('category', activeCategory);
-      }
-      if (activeSearchQuery && activeSearchQuery.trim() !== '') {
-        params.set('q', activeSearchQuery.trim());
-      }
+      if (activeCategory && activeCategory !== 'all') params.set('category', activeCategory);
+      if (activeSearchQuery) params.set('q', activeSearchQuery);
 
       const queryString = params.toString();
-      const endpoint = `${backendApiUrl}/api/products${queryString ? `?${queryString}` : ''}`;
-
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const url = `${backendApiUrl}/api/products${queryString ? `?${queryString}` : ''}`;
 
       try {
-        const response = await fetch(endpoint, { signal: controller.signal });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 9000);
+        const res = await fetch(url, { signal: controller.signal });
         clearTimeout(timeoutId);
 
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
 
-        const liveProducts = await response.json();
-        isBackendOnline = true;
-        clearColdStartRetries();
         updateDbStatusBadge(true, false);
+        clearColdStartRetries();
 
-        // Merge altSlugs from local metadata when matching by name so local images still resolve cleanly
-        const enriched = liveProducts.map((item) => {
-          const match = DEFAULT_FALLBACK_PRODUCTS.find(
-            (fb) => fb.name.toLowerCase() === String(item.name || '').toLowerCase()
-          );
-          return {
-            ...item,
-            altSlugs: match ? match.altSlugs : []
-          };
-        });
-
-        currentRenderedProducts = enriched;
-        renderProductCards(enriched);
-
-        const metaEl = document.getElementById('catalogMetaText');
-        if (metaEl) {
-          metaEl.textContent = `Live Neon PostgreSQL connected (${enriched.length} item${enriched.length === 1 ? '' : 's'}). Tap any photo to zoom or build an estimate.`;
+        if (Array.isArray(data) && data.length > 0) {
+          currentCatalogProducts = data;
+        } else if (activeCategory === 'all' && !activeSearchQuery) {
+          currentCatalogProducts = [...DEFAULT_FALLBACK_PRODUCTS];
+        } else {
+          currentCatalogProducts = [];
         }
+
+        renderProductCards(currentCatalogProducts, true);
         return true;
       } catch (err) {
-        clearTimeout(timeoutId);
-        isBackendOnline = false;
-        updateDbStatusBadge(false, coldStartRetryTimers.length > 0);
-
-        const localFiltered = filterFallbackProducts(activeCategory, activeSearchQuery);
-        currentRenderedProducts = localFiltered;
-        renderProductCards(localFiltered);
-
-        const metaEl = document.getElementById('catalogMetaText');
-        if (metaEl) {
-          metaEl.textContent = `Showing instant local catalog (${localFiltered.length} item${localFiltered.length === 1 ? '' : 's'}) while cloud server wakes up.`;
+        if (!isBackendLive) {
+          updateDbStatusBadge(false, false);
         }
+        const localFiltered = filterLocalFallbackProducts();
+        currentCatalogProducts = localFiltered;
+        renderProductCards(localFiltered, false);
         return false;
       }
     }
 
-    function renderProductCards(products) {
+    function clearColdStartRetries() {
+      coldStartTimers.forEach((id) => clearTimeout(id));
+      coldStartTimers = [];
+    }
+
+    function scheduleColdStartRetries() {
+      clearColdStartRetries();
+      [5000, 15000, 30000].forEach((delayMs) => {
+        const timerId = setTimeout(async () => {
+          if (!isBackendLive) {
+            updateDbStatusBadge(false, true);
+            await fetchAndRenderProducts();
+          }
+        }, delayMs);
+        coldStartTimers.push(timerId);
+      });
+    }
+
+    function renderProductCards(products, fromLiveDb) {
       const grid = document.getElementById('productsGrid');
       const emptyState = document.getElementById('emptyCatalogState');
-      const emptyHint = document.getElementById('emptySearchQueryHint');
-      const emptyWaBtn = document.getElementById('emptySearchWhatsAppBtn');
+      const metaText = document.getElementById('catalogMetaText');
       if (!grid || !emptyState) return;
 
-      if (!Array.isArray(products) || products.length === 0) {
+      if (metaText) {
+        metaText.textContent = fromLiveDb
+          ? `Showing ${products.length} live item(s) from Neon PostgreSQL. Tap photo to zoom or add to estimate.`
+          : `Showing ${products.length} catalog item(s) (Local Instant Mode). Tap photo to zoom or add to estimate.`;
+      }
+
+      if (!products || products.length === 0) {
         grid.innerHTML = '';
         emptyState.classList.remove('hidden');
-
-        if (activeSearchQuery.trim()) {
-          if (emptyHint) {
-            emptyHint.textContent = `No exact match for "${activeSearchQuery.trim()}". ${
-              isBackendOnline
-                ? 'This part request has been logged in our Neon missed-search demand tracker!'
-                : 'Tap below to ask our Pipariya counter directly on WhatsApp.'
-            }`;
-          }
-          if (emptyWaBtn) {
-            const msg = encodeURIComponent(
-              `Hello National Auto Store Pipariya, do you have "${activeSearchQuery.trim()}" in stock?`
-            );
-            emptyWaBtn.href = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${msg}`;
-          }
+        const waBtn = document.getElementById('emptySearchWhatsAppBtn');
+        if (waBtn) {
+          const msg = encodeURIComponent(
+            `Hello National Auto Store Pipariya, I am looking for: ${activeSearchQuery || activeCategory}`
+          );
+          waBtn.href = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${msg}`;
         }
         return;
       }
@@ -1672,87 +1609,90 @@
       grid.innerHTML = products
         .map((product) => {
           const inStock = product.in_stock !== false;
+          const initialImg = product.image || 'images/nbc-bearings.jpg';
           const waText = encodeURIComponent(
-            `Hello National Auto Store Pipariya, please share price & availability for: ${product.name} (${product.brand}).`
+            `Hello National Auto Store Pipariya, please share availability and best rate for: ${product.name} (${product.brand}).`
           );
 
           return `
             <article class="product-card bg-white rounded-2xl border border-stonewarm-200 shadow-xs flex flex-col justify-between">
               <div>
-                <!-- Product Photo Area (Tap to Zoom) -->
+                <!-- Product Photo Header (Click to Zoom) -->
                 <div
-                  onclick="openZoomModalFromCard(this)"
-                  data-zoom-title="${escapeHtml(product.name)}"
-                  class="relative h-52 bg-stonewarm-100 overflow-hidden cursor-zoom-in flex items-center justify-center p-4"
+                  onclick="openZoomModalById(${Number(product.id)})"
+                  class="relative h-52 bg-white border-b border-stonewarm-100 p-4 flex items-center justify-center cursor-zoom-in overflow-hidden"
                 >
                   <img
-                    data-product-id="${product.id}"
+                    src="${escapeHtml(initialImg)}"
                     alt="${escapeHtml(product.name)}"
+                    data-product-id="${Number(product.id)}"
+                    onerror="handleProductImgError(this)"
                     loading="lazy"
                     class="product-card-img max-h-full max-w-full object-contain transition-transform duration-300"
                   />
-                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/85 text-amberforge-400 font-code text-[10px] font-bold uppercase tracking-wider">
+
+                  <!-- Top-Left Brand Pill -->
+                  <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-obsidian-950/90 text-amberforge-400 font-code text-[10px] font-bold uppercase tracking-wider">
                     ${escapeHtml(product.brand)}
                   </span>
-                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold ${
+
+                  <!-- Top-Right Stock Badge -->
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
                     inStock
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-red-600 text-white'
+                      ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
+                      : 'bg-red-500/15 text-red-700 border border-red-500/30'
                   }">
-                    ${inStock ? 'In Stock' : 'Out of Stock'}
+                    ${inStock ? 'In Stock' : 'On Order'}
                   </span>
                 </div>
 
-                <!-- Product Title & Price -->
+                <!-- Product Title & Category -->
                 <div class="p-4 sm:p-5">
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500">
+                  <div class="text-[11px] font-code uppercase tracking-wider text-stone-500">
                     ${escapeHtml(product.category)}
                   </div>
                   <h3 class="font-heading font-bold text-base sm:text-lg text-obsidian-950 mt-1 leading-snug">
                     ${escapeHtml(product.name)}
                   </h3>
-                  <div class="mt-3 flex items-baseline justify-between">
-                    <span class="font-code text-lg sm:text-xl font-bold text-obsidian-950">
-                      ${formatINR(product.price)}
-                    </span>
-                    <span class="text-[11px] text-stone-500">Counter Rate</span>
-                  </div>
                 </div>
               </div>
 
-              <!-- 1-Tap Mobile Action Footer -->
-              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1 grid grid-cols-2 gap-2.5">
-                <button
-                  type="button"
-                  onclick="addToEstimateBasket(${Number(product.id)})"
-                  class="tap-btn px-3 py-2.5 rounded-xl bg-obsidian-950 text-amberforge-400 font-extrabold text-xs text-center"
-                >
-                  + Estimate
-                </button>
-                <a
-                  href="https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waText}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="tap-btn inline-flex items-center justify-center px-3 py-2.5 rounded-xl bg-[#16A34A] text-white font-extrabold text-xs text-center"
-                >
-                  WhatsApp ↗
-                </a>
+              <!-- Price & Dual Action Buttons -->
+              <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-2 border-t border-stonewarm-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-stone-400 font-bold">Counter Rate</span>
+                  <span class="font-code text-lg font-bold text-obsidian-950">₹${Number(product.price).toLocaleString('en-IN')}</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="addToEstimateBasket(${Number(product.id)})"
+                    class="tap-btn px-3.5 py-2.5 rounded-xl bg-amberforge-500 text-obsidian-950 font-extrabold text-xs"
+                    title="Add item to Workshop Estimate"
+                  >
+                    + Quote
+                  </button>
+                  <a
+                    href="https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waText}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="tap-btn px-3.5 py-2.5 rounded-xl bg-[#16A34A] text-white font-extrabold text-xs"
+                  >
+                    Enquire
+                  </a>
+                </div>
               </div>
             </article>
           `;
         })
         .join('');
-
-      // Run Smart Auto-Detect Image Loader for every rendered card
-      products.forEach((product) => {
-        const imgEl = grid.querySelector(`img[data-product-id="${product.id}"]`);
-        if (imgEl) {
-          smartLoadProductImage(imgEl, product.image, product.altSlugs || []);
-        }
-      });
     }
 
-    function selectCategory(category, shouldScroll = false) {
+    // =====================================================================
+    // 5. CATEGORY FILTERING & DEBOUNCED SEARCH
+    // =====================================================================
+    function selectCategory(category, scrollToCatalog = false) {
       activeCategory = category;
 
       document.querySelectorAll('.cat-pill').forEach((btn) => {
@@ -1762,21 +1702,19 @@
           : 'tap-btn cat-pill px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-stone-700 border border-stonewarm-200 whitespace-nowrap';
       });
 
-      if (shouldScroll) {
+      if (scrollToCatalog) {
         const catalogEl = document.getElementById('catalog');
-        if (catalogEl) {
-          catalogEl.scrollIntoView({ behavior: 'smooth' });
-        }
+        if (catalogEl) catalogEl.scrollIntoView({ behavior: 'smooth' });
       }
 
       fetchAndRenderProducts();
     }
 
-    function handleSearchInput(value) {
-      activeSearchQuery = value;
+    function handleSearchInput(rawValue) {
+      activeSearchQuery = rawValue.trim();
       const clearBtn = document.getElementById('clearSearchBtn');
       if (clearBtn) {
-        clearBtn.classList.toggle('hidden', !value || value.trim() === '');
+        clearBtn.classList.toggle('hidden', activeSearchQuery.length === 0);
       }
 
       clearTimeout(searchDebounceTimer);
@@ -1787,46 +1725,32 @@
 
     function clearSearchInput() {
       const input = document.getElementById('liveSearchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
       if (input) input.value = '';
-      if (clearBtn) clearBtn.classList.add('hidden');
       activeSearchQuery = '';
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
       fetchAndRenderProducts();
     }
 
     // =====================================================================
-    // 5. STORE MAP TOGGLE & QUICK PART ENQUIRY (POST /api/enquiries)
+    // 6. QUICK PART ENQUIRY FORM (POST /api/enquiries + WHATSAPP)
     // =====================================================================
-    function toggleStoreMap(mode) {
-      const topoView = document.getElementById('topoMapView');
-      const googleView = document.getElementById('googleMapView');
-      const btnTopo = document.getElementById('mapBtnTopo');
-      const btnGoogle = document.getElementById('mapBtnGoogle');
-      if (!topoView || !googleView) return;
-
-      const showGoogle = mode === 'google';
-      topoView.classList.toggle('hidden', showGoogle);
-      googleView.classList.toggle('hidden', !showGoogle);
-
-      if (btnTopo && btnGoogle) {
-        btnTopo.className = !showGoogle
-          ? 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amberforge-500 text-obsidian-950'
-          : 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300';
-        btnGoogle.className = showGoogle
-          ? 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amberforge-500 text-obsidian-950'
-          : 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300';
-      }
-    }
-
     async function submitQuickEnquiry(event) {
       event.preventDefault();
-      const customerName = document.getElementById('enqCustomerName').value.trim();
-      const phone = document.getElementById('enqPhone').value.trim();
-      const partNeeded = document.getElementById('enqPartNeeded').value.trim();
+      const nameInput = document.getElementById('enqCustomerName');
+      const phoneInput = document.getElementById('enqPhone');
+      const partInput = document.getElementById('enqPartNeeded');
       const submitBtn = document.getElementById('enqSubmitBtn');
       const banner = document.getElementById('enquirySuccessBanner');
 
-      if (!customerName || !phone || !partNeeded) return;
+      const customerName = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const partNeeded = partInput.value.trim();
+
+      if (!customerName || !phone || !partNeeded) {
+        showToast('Please fill in your name, phone number, and part needed.', 'error');
+        return;
+      }
 
       submitBtn.disabled = true;
       submitBtn.textContent = 'Saving Enquiry...';
@@ -1837,42 +1761,71 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ customerName, phone, partNeeded })
         });
-        if (res.ok && banner) {
-          banner.textContent = 'Enquiry saved in Neon PostgreSQL! Opening WhatsApp...';
-          banner.classList.remove('hidden');
+        if (res.ok) {
+          showToast('Enquiry logged in Neon PostgreSQL!', 'success');
         }
       } catch (err) {
-        if (banner) {
-          banner.textContent = 'Opening WhatsApp directly with your part request...';
-          banner.classList.remove('hidden');
-        }
+        // Proceed smoothly to WhatsApp even if backend is waking up
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = '<span>Save Enquiry &amp; Open WhatsApp</span><span>↗</span>';
       }
 
+      if (banner) banner.classList.remove('hidden');
+
       const waMessage = encodeURIComponent(
         `Hello National Auto Store Pipariya,\nName: ${customerName}\nPhone: ${phone}\nPart Needed: ${partNeeded}`
       );
-      window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waMessage}`, '_blank', 'noopener,noreferrer');
-      event.target.reset();
+      window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waMessage}`, '_blank', 'noopener');
+    }
+
+    function toggleStoreMap(mode) {
+      const topoView = document.getElementById('topoMapView');
+      const googleView = document.getElementById('googleMapView');
+      const btnTopo = document.getElementById('mapBtnTopo');
+      const btnGoogle = document.getElementById('mapBtnGoogle');
+      if (!topoView || !googleView) return;
+
+      if (mode === 'google') {
+        topoView.classList.add('hidden');
+        googleView.classList.remove('hidden');
+        btnGoogle.className = 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amberforge-500 text-obsidian-950';
+        btnTopo.className = 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300';
+      } else {
+        googleView.classList.add('hidden');
+        topoView.classList.remove('hidden');
+        btnTopo.className = 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amberforge-500 text-obsidian-950';
+        btnGoogle.className = 'tap-btn px-3 py-1.5 rounded-lg text-xs font-bold text-stone-300';
+      }
     }
 
     // =====================================================================
-    // 6. RELATIONAL WORKSHOP ESTIMATE / QUOTE BUILDER (POST & GET /api/quotes)
+    // 7. RELATIONAL WORKSHOP ESTIMATE / QUOTE BUILDER
     // =====================================================================
-    function saveBasketState() {
-      localStorage.setItem(STORAGE_KEY_BASKET, JSON.stringify(estimateBasket));
-      const totalQty = estimateBasket.reduce((sum, item) => sum + item.quantity, 0);
-      const badge = document.getElementById('basketCountBadge');
-      if (badge) {
-        badge.textContent = String(totalQty);
+    function loadBasketFromStorage() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY_BASKET) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
       }
+    }
+
+    function saveBasketToStorage() {
+      localStorage.setItem(STORAGE_KEY_BASKET, JSON.stringify(estimateBasket));
+      updateBasketBadgeCount();
+    }
+
+    function updateBasketBadgeCount() {
+      const badge = document.getElementById('basketCountBadge');
+      if (!badge) return;
+      const totalQty = estimateBasket.reduce((sum, item) => sum + item.quantity, 0);
+      badge.textContent = String(totalQty);
     }
 
     function addToEstimateBasket(productId) {
       const product =
-        currentRenderedProducts.find((p) => Number(p.id) === Number(productId)) ||
+        currentCatalogProducts.find((p) => Number(p.id) === Number(productId)) ||
         DEFAULT_FALLBACK_PRODUCTS.find((p) => Number(p.id) === Number(productId));
 
       if (!product) return;
@@ -1885,41 +1838,53 @@
           productId: Number(product.id),
           name: product.name,
           brand: product.brand,
-          unitPrice: Number(product.price),
+          price: Number(product.price),
           quantity: 1
         });
       }
 
-      saveBasketState();
-      showToast(`Added "${product.name}" to Estimate Basket`, 'success');
+      saveBasketToStorage();
+      showToast(`Added "${product.name}" to Workshop Estimate`, 'success');
     }
 
-    function updateBasketItemQty(productId, delta) {
-      const idx = estimateBasket.findIndex((item) => Number(item.productId) === Number(productId));
-      if (idx === -1) return;
+    function updateBasketQty(productId, delta) {
+      const item = estimateBasket.find((i) => Number(i.productId) === Number(productId));
+      if (!item) return;
 
-      estimateBasket[idx].quantity += delta;
-      if (estimateBasket[idx].quantity <= 0) {
-        estimateBasket.splice(idx, 1);
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        estimateBasket = estimateBasket.filter((i) => Number(i.productId) !== Number(productId));
       }
-      saveBasketState();
-      renderBasketModal();
+
+      saveBasketToStorage();
+      renderEstimateBasket();
+    }
+
+    function removeFromBasket(productId) {
+      estimateBasket = estimateBasket.filter((i) => Number(i.productId) !== Number(productId));
+      saveBasketToStorage();
+      renderEstimateBasket();
     }
 
     function clearEstimateBasket() {
       estimateBasket = [];
-      saveBasketState();
-      renderBasketModal();
+      saveBasketToStorage();
+      renderEstimateBasket();
+      const resultBox = document.getElementById('generatedQuoteResult');
+      if (resultBox) resultBox.classList.add('hidden');
     }
 
-    function renderBasketModal() {
+    function renderEstimateBasket() {
       const container = document.getElementById('basketItemsContainer');
       const subtotalEl = document.getElementById('basketSubtotalText');
       if (!container || !subtotalEl) return;
 
       if (estimateBasket.length === 0) {
-        container.innerHTML =
-          '<div class="p-4 rounded-xl bg-stonewarm-50 border border-stonewarm-200 text-xs text-stone-500 text-center">No parts added yet. Tap "+ Estimate" on any product card.</div>';
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-stonewarm-50 border border-stonewarm-200 text-xs text-stone-500 text-center">
+            Your estimate basket is empty. Tap <strong>+ Quote</strong> on any product card to add parts.
+          </div>
+        `;
         subtotalEl.textContent = '₹0';
         return;
       }
@@ -1927,32 +1892,31 @@
       let subtotal = 0;
       container.innerHTML = estimateBasket
         .map((item) => {
-          const lineTotal = item.unitPrice * item.quantity;
+          const lineTotal = item.price * item.quantity;
           subtotal += lineTotal;
           return `
             <div class="p-3 rounded-xl bg-stonewarm-50 border border-stonewarm-200 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-obsidian-950 truncate">${escapeHtml(item.name)}</div>
-                <div class="font-code text-[11px] text-stone-600">${formatINR(item.unitPrice)} × ${item.quantity} = ${formatINR(lineTotal)}</div>
+                <div class="text-[11px] text-stone-500 font-code">₹${item.price.toLocaleString('en-IN')} × ${item.quantity} = ₹${lineTotal.toLocaleString('en-IN')}</div>
               </div>
               <div class="flex items-center gap-1.5 flex-shrink-0">
-                <button type="button" onclick="updateBasketItemQty(${item.productId}, -1)" class="w-9 h-9 rounded-lg bg-white border border-stonewarm-200 font-bold text-sm">−</button>
+                <button type="button" onclick="updateBasketQty(${item.productId}, -1)" class="tap-btn w-8 h-8 rounded-lg bg-white border border-stonewarm-200 font-bold text-xs">−</button>
                 <span class="font-code text-xs font-bold w-5 text-center">${item.quantity}</span>
-                <button type="button" onclick="updateBasketItemQty(${item.productId}, 1)" class="w-9 h-9 rounded-lg bg-obsidian-950 text-white font-bold text-sm">+</button>
+                <button type="button" onclick="updateBasketQty(${item.productId}, 1)" class="tap-btn w-8 h-8 rounded-lg bg-white border border-stonewarm-200 font-bold text-xs">+</button>
               </div>
             </div>
           `;
         })
         .join('');
 
-      subtotalEl.textContent = formatINR(subtotal);
+      subtotalEl.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
     }
 
     function openQuoteModal() {
+      renderEstimateBasket();
       const modal = document.getElementById('quoteModal');
-      if (!modal) return;
-      renderBasketModal();
-      modal.classList.remove('hidden');
+      if (modal) modal.classList.remove('hidden');
     }
 
     function closeQuoteModal() {
@@ -1963,137 +1927,118 @@
     async function submitWorkshopQuote(event) {
       event.preventDefault();
       if (estimateBasket.length === 0) {
-        showToast('Add at least one part to your estimate first.', 'error');
+        showToast('Add at least one item to generate a quote.', 'error');
         return;
       }
 
       const customerName = document.getElementById('quoteCustomerName').value.trim();
       const customerPhone = document.getElementById('quoteCustomerPhone').value.trim();
       const btn = document.getElementById('generateQuoteBtn');
-      const resultBox = document.getElementById('generatedQuoteResult');
-      const codeEl = document.getElementById('generatedQuoteCode');
-      const totalEl = document.getElementById('generatedQuoteTotal');
-      const waBtn = document.getElementById('shareQuoteWhatsAppBtn');
 
       btn.disabled = true;
-      btn.textContent = 'Generating Official Quote...';
+      btn.textContent = 'Generating Quote...';
 
-      const itemsSummaryLines = estimateBasket.map(
-        (i) => `• ${i.quantity}x ${i.name} (${formatINR(i.unitPrice * i.quantity)})`
-      );
-      const localSubtotal = estimateBasket.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0);
+      const itemsPayload = estimateBasket.map((i) => ({
+        productId: i.productId,
+        quantity: i.quantity
+      }));
+
+      let quoteCode = `NAS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      let totalAmount = estimateBasket.reduce((s, i) => s + i.price * i.quantity, 0);
 
       try {
         const res = await fetch(`${backendApiUrl}/api/quotes`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            customerName,
-            customerPhone,
-            items: estimateBasket.map((i) => ({ productId: i.productId, quantity: i.quantity }))
-          })
+          body: JSON.stringify({ customerName, customerPhone, items: itemsPayload })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Could not generate quote');
-
-        codeEl.textContent = data.quoteCode;
-        totalEl.textContent = formatINR(data.totalAmount);
-        resultBox.classList.remove('hidden');
-
-        const waMsg = encodeURIComponent(
-          `Hello National Auto Store Pipariya,\nEstimate Code: ${data.quoteCode}\nCustomer: ${customerName}\n${itemsSummaryLines.join('\n')}\nTotal: ${formatINR(data.totalAmount)}`
-        );
-        waBtn.href = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waMsg}`;
-        showToast(`Quote ${data.quoteCode} saved to Neon!`, 'success');
+        if (res.ok && data.quoteCode) {
+          quoteCode = data.quoteCode;
+          totalAmount = data.totalAmount;
+          showToast(`Quote ${quoteCode} saved in Neon PostgreSQL!`, 'success');
+        } else {
+          showToast(data.error || 'Generated local estimate receipt.', 'info');
+        }
       } catch (err) {
-        const offlineCode = `EST-${Math.floor(1000 + Math.random() * 9000)}`;
-        codeEl.textContent = offlineCode;
-        totalEl.textContent = formatINR(localSubtotal);
-        resultBox.classList.remove('hidden');
-
-        const waMsg = encodeURIComponent(
-          `Hello National Auto Store Pipariya,\nEstimate Ref: ${offlineCode}\nCustomer: ${customerName}\n${itemsSummaryLines.join('\n')}\nEstimated Total: ${formatINR(localSubtotal)}`
-        );
-        waBtn.href = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waMsg}`;
-        showToast('Generated instant WhatsApp estimate!', 'info');
+        showToast('Generated local estimate receipt (API waking up).', 'info');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Generate Official Quote';
       }
+
+      const resultBox = document.getElementById('generatedQuoteResult');
+      const codeEl = document.getElementById('generatedQuoteCode');
+      const totalEl = document.getElementById('generatedQuoteTotal');
+      const waBtn = document.getElementById('shareQuoteWhatsAppBtn');
+
+      if (codeEl) codeEl.textContent = quoteCode;
+      if (totalEl) totalEl.textContent = `₹${Number(totalAmount).toLocaleString('en-IN')}`;
+      if (resultBox) resultBox.classList.remove('hidden');
+
+      const lines = estimateBasket
+        .map((i) => `• ${i.name} x${i.quantity} = ₹${(i.price * i.quantity).toLocaleString('en-IN')}`)
+        .join('\n');
+      const waMsg = encodeURIComponent(
+        `National Auto Store Estimate (${quoteCode})\nCustomer: ${customerName}\n${lines}\nTotal: ₹${Number(totalAmount).toLocaleString('en-IN')}`
+      );
+      if (waBtn) waBtn.href = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${waMsg}`;
     }
 
     async function lookupExistingQuote() {
       const input = document.getElementById('lookupQuoteInput');
       const output = document.getElementById('lookupQuoteOutput');
-      const code = (input?.value || '').trim().toUpperCase();
-      if (!code || !output) return;
+      if (!input || !output) return;
+
+      const code = input.value.trim().toUpperCase();
+      if (!code) {
+        showToast('Enter a quote code such as NAS-2026-4821.', 'error');
+        return;
+      }
 
       output.classList.remove('hidden');
-      output.innerHTML = '<span class="text-stone-500">Querying Neon PostgreSQL...</span>';
+      output.textContent = 'Fetching itemized quote from Neon PostgreSQL...';
 
       try {
         const res = await fetch(`${backendApiUrl}/api/quotes/${encodeURIComponent(code)}`);
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Quote not found');
+        if (!res.ok) {
+          output.innerHTML = `<span class="text-red-600 font-bold">${escapeHtml(data.error || 'Quote not found.')}</span>`;
+          return;
+        }
 
-        const linesHtml = (data.items || [])
+        const itemsHtml = (data.items || [])
           .map(
-            (item) =>
-              `<div class="flex justify-between"><span>${item.quantity}× ${escapeHtml(item.name)}</span><span class="font-code font-bold">${formatINR(item.line_total)}</span></div>`
+            (it) =>
+              `<div class="flex justify-between py-1 border-b border-stonewarm-200">
+                <span>${escapeHtml(it.name)} (×${it.quantity})</span>
+                <span class="font-code font-bold">₹${Number(it.line_total).toLocaleString('en-IN')}</span>
+              </div>`
           )
           .join('');
 
         output.innerHTML = `
           <div class="font-bold text-obsidian-950">${escapeHtml(data.quoteCode)} — ${escapeHtml(data.customerName)}</div>
-          <div class="space-y-1 pt-1 border-t border-stonewarm-200">${linesHtml}</div>
-          <div class="pt-1 border-t border-stonewarm-200 flex justify-between font-bold text-obsidian-950">
-            <span>Verified Total:</span>
-            <span class="font-code">${formatINR(data.totalAmount)}</span>
+          <div class="mt-1">${itemsHtml}</div>
+          <div class="pt-1.5 flex justify-between font-bold text-obsidian-950">
+            <span>Grand Total</span>
+            <span class="font-code">₹${Number(data.totalAmount).toLocaleString('en-IN')}</span>
           </div>
         `;
       } catch (err) {
-        output.innerHTML = `<span class="text-red-600 font-bold">${escapeHtml(err.message)}</span>`;
+        output.innerHTML = '<span class="text-red-600 font-bold">Could not reach backend server.</span>';
       }
     }
 
     // =====================================================================
-    // 7. CLICK-TO-ZOOM LIGHTBOX MODAL
+    // 8. OWNER ADMIN DRAWER, JWT AUTH & CLOUDINARY CRUD
     // =====================================================================
-    function openZoomModalFromCard(cardImageContainer) {
-      const img = cardImageContainer.querySelector('img');
-      const title = cardImageContainer.getAttribute('data-zoom-title') || 'Product Image';
-      const modal = document.getElementById('zoomLightbox');
-      const zoomImg = document.getElementById('zoomImageEl');
-      const zoomCaption = document.getElementById('zoomCaption');
-      if (!img || !modal || !zoomImg || !zoomCaption) return;
-
-      zoomImg.src = img.src;
-      zoomCaption.textContent = title;
-      modal.classList.remove('hidden');
-    }
-
-    function closeZoomModal() {
-      const modal = document.getElementById('zoomLightbox');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    // =====================================================================
-    // 8. OWNER ADMIN DRAWER, RENDER URL SWITCHER, JWT AUTH & CLOUDINARY CRUD
-    // =====================================================================
-    function openAdminDrawer(focusSection = '') {
+    function openAdminDrawer() {
       const drawer = document.getElementById('adminDrawer');
-      const urlInput = document.getElementById('backendUrlInput');
       if (!drawer) return;
 
-      if (urlInput) {
-        urlInput.value = backendApiUrl;
-      }
       syncAdminAuthUI();
       drawer.classList.remove('hidden');
-
-      if (focusSection === 'settings' && urlInput) {
-        urlInput.focus();
-      }
     }
 
     function closeAdminDrawer() {
@@ -2101,60 +2046,75 @@
       if (drawer) drawer.classList.add('hidden');
     }
 
-    async function saveBackendBaseUrl() {
-      const input = document.getElementById('backendUrlInput');
-      const cleaned = (input?.value || '').trim().replace(/\/+$/, '');
-      if (!cleaned) {
-        showToast('Enter a valid backend server URL.', 'error');
-        return;
-      }
-
-      backendApiUrl = cleaned;
-      localStorage.setItem(STORAGE_KEY_API, backendApiUrl);
+    async function reconnectBackendManually() {
       updateDbStatusBadge(false, true);
-      showToast('Connecting to Render cloud backend...', 'info');
+      showToast('Checking live database connection...', 'info');
 
       const ok = await fetchAndRenderProducts();
       if (ok) {
-        showToast('Connected to live Neon PostgreSQL backend!', 'success');
+        showToast('Connected to live Neon PostgreSQL database!', 'success');
       } else {
         scheduleColdStartRetries();
-        showToast('Server is waking up — auto-retrying in background...', 'info');
+        showToast('Cloud server is waking up — auto-retrying in background...', 'info');
       }
-    }
-
-    function resetBackendBaseUrl() {
-      const input = document.getElementById('backendUrlInput');
-      backendApiUrl = DEFAULT_API_URL;
-      if (input) input.value = DEFAULT_API_URL;
-      localStorage.setItem(STORAGE_KEY_API, DEFAULT_API_URL);
-      saveBackendBaseUrl();
     }
 
     function syncAdminAuthUI() {
-      const loginSec = document.getElementById('adminLoginSection');
-      const dashSec = document.getElementById('adminDashboardSection');
-      if (!loginSec || !dashSec) return;
+      const loginSection = document.getElementById('adminLoginSection');
+      const dashboardSection = document.getElementById('adminDashboardSection');
+      if (!loginSection || !dashboardSection) return;
 
       if (adminJwtToken) {
-        loginSec.classList.add('hidden');
-        dashSec.classList.remove('hidden');
+        loginSection.classList.add('hidden');
+        dashboardSection.classList.remove('hidden');
         loadAdminProductsList();
         loadAdminLeadsAndAnalytics();
       } else {
-        dashSec.classList.add('hidden');
-        loginSec.classList.remove('hidden');
+        dashboardSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
       }
+    }
+
+    function switchAdminTab(tabName) {
+      const tabMap = {
+        add: document.getElementById('adminTabAdd'),
+        manage: document.getElementById('adminTabManage'),
+        leads: document.getElementById('adminTabLeads')
+      };
+
+      Object.entries(tabMap).forEach(([key, el]) => {
+        if (el) el.classList.toggle('hidden', key !== tabName);
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-admin-tab') === tabName;
+        btn.className = isActive
+          ? 'tap-btn admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amberforge-500 text-obsidian-950 whitespace-nowrap'
+          : 'tap-btn admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-obsidian-900 text-stone-300 border border-white/10 whitespace-nowrap';
+      });
+
+      if (tabName === 'manage') loadAdminProductsList();
+      if (tabName === 'leads') loadAdminLeadsAndAnalytics();
     }
 
     async function handleAdminLogin(event) {
       event.preventDefault();
-      const username = document.getElementById('adminUsernameInput').value.trim();
-      const password = document.getElementById('adminPasswordInput').value;
+      const usernameEl = document.getElementById('adminUsernameInput');
+      const passwordEl = document.getElementById('adminPasswordInput');
       const loginBtn = document.getElementById('adminLoginBtn');
 
-      loginBtn.disabled = true;
-      loginBtn.textContent = 'Signing In...';
+      const username = usernameEl ? usernameEl.value.trim() : '';
+      const password = passwordEl ? passwordEl.value : '';
+
+      if (!username || !password) {
+        showToast('Enter both username and password.', 'error');
+        return;
+      }
+
+      if (loginBtn) {
+        loginBtn.disabled = true;
+        loginBtn.textContent = 'Signing In...';
+      }
 
       try {
         const res = await fetch(`${backendApiUrl}/api/admin/login`, {
@@ -2163,60 +2123,57 @@
           body: JSON.stringify({ username, password })
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Login failed');
+
+        if (!res.ok || !data.token) {
+          showToast(data.error || 'Invalid owner credentials.', 'error');
+          return;
+        }
 
         adminJwtToken = data.token;
         localStorage.setItem(STORAGE_KEY_TOKEN, adminJwtToken);
-        document.getElementById('adminPasswordInput').value = '';
-        showToast('Owner authenticated successfully!', 'success');
+        if (passwordEl) passwordEl.value = '';
+        updateDbStatusBadge(true, false);
         syncAdminAuthUI();
+        showToast('Signed in to National Auto Store Admin!', 'success');
       } catch (err) {
-        showToast(err.message || 'Login failed. Check password & server URL.', 'error');
+        showToast('Server is waking up — wait 15 seconds and tap Sign In again.', 'info');
       } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = 'Sign In to Admin Panel';
+        if (loginBtn) {
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Sign In to Admin Panel';
+        }
       }
     }
 
     function handleAdminLogout() {
       adminJwtToken = '';
       localStorage.removeItem(STORAGE_KEY_TOKEN);
-      showToast('Logged out of Owner Admin.', 'info');
       syncAdminAuthUI();
+      showToast('Logged out of Admin Panel.', 'info');
     }
 
-    function switchAdminTab(tabName) {
-      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-        const active = btn.getAttribute('data-admin-tab') === tabName;
-        btn.className = active
-          ? 'tap-btn admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-extrabold bg-amberforge-500 text-obsidian-950 whitespace-nowrap'
-          : 'tap-btn admin-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-obsidian-900 text-stone-300 border border-white/10 whitespace-nowrap';
-      });
-
-      document.getElementById('adminTabAdd').classList.toggle('hidden', tabName !== 'add');
-      document.getElementById('adminTabManage').classList.toggle('hidden', tabName !== 'manage');
-      document.getElementById('adminTabLeads').classList.toggle('hidden', tabName !== 'leads');
-
-      if (tabName === 'manage') loadAdminProductsList();
-      if (tabName === 'leads') loadAdminLeadsAndAnalytics();
-    }
-
-    // Tab 1: Upload Photo to Cloudinary (POST /api/upload)
     async function uploadProductPhoto() {
       const fileInput = document.getElementById('adminPhotoFileInput');
       const uploadBtn = document.getElementById('uploadCloudinaryBtn');
       const urlInput = document.getElementById('newProdImageUrl');
 
-      if (!fileInput.files || !fileInput.files[0]) {
-        showToast('Select or snap a photo first.', 'error');
+      if (!adminJwtToken) {
+        showToast('Please sign in first.', 'error');
+        return;
+      }
+
+      if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+        showToast('Select an image file first.', 'error');
         return;
       }
 
       const formData = new FormData();
       formData.append('image', fileInput.files[0]);
 
-      uploadBtn.disabled = true;
-      uploadBtn.textContent = 'Uploading to Cloudinary...';
+      if (uploadBtn) {
+        uploadBtn.disabled = true;
+        uploadBtn.textContent = 'Uploading to Cloudinary...';
+      }
 
       try {
         const res = await fetch(`${backendApiUrl}/api/upload`, {
@@ -2225,34 +2182,43 @@
           body: formData
         });
         const data = await res.json();
+
         if (res.status === 401) {
           handleAdminLogout();
-          throw new Error('Session expired. Please log in again.');
+          showToast('Session expired. Please sign in again.', 'error');
+          return;
         }
-        if (!res.ok) throw new Error(data.error || 'Upload failed');
 
-        urlInput.value = data.imageUrl;
-        showToast('Photo uploaded! Cloudinary URL filled automatically.', 'success');
+        if (!res.ok || !data.imageUrl) {
+          showToast(data.error || 'Image upload failed.', 'error');
+          return;
+        }
+
+        if (urlInput) urlInput.value = data.imageUrl;
+        showToast('Photo uploaded to Cloudinary! Ready to save product.', 'success');
       } catch (err) {
-        showToast(err.message, 'error');
+        showToast('Upload failed — check cloud connection and retry.', 'error');
       } finally {
-        uploadBtn.disabled = false;
-        uploadBtn.textContent = 'Upload Photo to Cloud';
+        if (uploadBtn) {
+          uploadBtn.disabled = false;
+          uploadBtn.textContent = 'Upload Photo to Cloud';
+        }
       }
     }
 
-    // Tab 1: Save Product to Neon (POST /api/products)
     async function createNewProduct(event) {
       event.preventDefault();
+      if (!adminJwtToken) {
+        showToast('Please sign in first.', 'error');
+        return;
+      }
 
-      const payload = {
-        name: document.getElementById('newProdName').value.trim(),
-        category: document.getElementById('newProdCategory').value,
-        brand: document.getElementById('newProdBrand').value.trim(),
-        price: Number(document.getElementById('newProdPrice').value),
-        image: document.getElementById('newProdImageUrl').value.trim(),
-        inStock: document.getElementById('newProdInStock').checked
-      };
+      const name = document.getElementById('newProdName').value.trim();
+      const category = document.getElementById('newProdCategory').value;
+      const brand = document.getElementById('newProdBrand').value.trim();
+      const price = Number(document.getElementById('newProdPrice').value);
+      const image = document.getElementById('newProdImageUrl').value.trim();
+      const inStock = document.getElementById('newProdInStock').checked;
 
       try {
         const res = await fetch(`${backendApiUrl}/api/products`, {
@@ -2261,77 +2227,90 @@
             'Content-Type': 'application/json',
             Authorization: `Bearer ${adminJwtToken}`
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({ name, category, brand, price, inStock, image })
         });
         const data = await res.json();
+
         if (res.status === 401) {
           handleAdminLogout();
-          throw new Error('Session expired. Please log in again.');
+          showToast('Session expired. Please sign in again.', 'error');
+          return;
         }
-        if (!res.ok) throw new Error(data.error || 'Could not save product');
+
+        if (!res.ok) {
+          showToast(data.error || 'Could not save product.', 'error');
+          return;
+        }
 
         event.target.reset();
         document.getElementById('newProdInStock').checked = true;
-        showToast(`Added "${data.name}" to Neon PostgreSQL!`, 'success');
-        fetchAndRenderProducts();
-        loadAdminProductsList();
+        showToast(`Saved "${data.name}" to Neon PostgreSQL!`, 'success');
+        await fetchAndRenderProducts();
+        switchAdminTab('manage');
       } catch (err) {
-        showToast(err.message, 'error');
+        showToast('Network error saving product to database.', 'error');
       }
     }
 
-    // Tab 2: Manage Stock & Prices (PATCH & DELETE /api/products/:id)
     async function loadAdminProductsList() {
       const listEl = document.getElementById('adminProductsList');
       if (!listEl) return;
 
-      listEl.innerHTML = '<div class="text-xs text-stone-400">Loading Neon products...</div>';
+      listEl.innerHTML = '<div class="text-xs text-stone-400 py-3">Loading live Neon inventory...</div>';
 
       try {
         const res = await fetch(`${backendApiUrl}/api/products`);
         const products = await res.json();
 
+        if (!Array.isArray(products) || products.length === 0) {
+          listEl.innerHTML = '<div class="text-xs text-stone-400 py-3">No products in database yet.</div>';
+          return;
+        }
+
         listEl.innerHTML = products
           .map((p) => {
             const inStock = p.in_stock !== false;
             return `
-              <div class="p-4 rounded-2xl bg-obsidian-900 border border-white/10 space-y-3">
+              <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10 space-y-2.5">
                 <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <div class="text-xs font-bold text-white">${escapeHtml(p.name)}</div>
-                    <div class="text-[11px] text-stone-400">${escapeHtml(p.brand)} &bull; ${escapeHtml(p.category)}</div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</div>
+                    <div class="text-[11px] font-code text-stone-400">${escapeHtml(p.brand)} &bull; ${escapeHtml(p.category)}</div>
                   </div>
                   <button
                     type="button"
-                    onclick="toggleAdminProductStock(${p.id}, ${!inStock})"
-                    class="tap-btn px-3 py-1.5 rounded-lg text-[11px] font-extrabold ${
+                    onclick="toggleProductStock(${Number(p.id)}, ${!inStock})"
+                    class="tap-btn px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider flex-shrink-0 ${
                       inStock
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                         : 'bg-red-500/20 text-red-300 border border-red-500/40'
                     }"
                   >
-                    ${inStock ? 'In Stock (Tap to Toggle)' : 'Out of Stock (Tap to Toggle)'}
+                    ${inStock ? 'In Stock ✓' : 'On Order ✕'}
                   </button>
                 </div>
 
                 <div class="flex items-center gap-2">
-                  <input
-                    type="number"
-                    id="adminPriceInput_${p.id}"
-                    value="${Number(p.price)}"
-                    class="w-28 min-h-[44px] px-3 py-2 rounded-xl bg-obsidian-950 border border-white/15 font-code text-xs text-white"
-                  />
+                  <div class="flex items-center bg-obsidian-950 border border-white/15 rounded-lg px-2.5 flex-1">
+                    <span class="text-xs text-stone-400 mr-1">₹</span>
+                    <input
+                      type="number"
+                      id="adminPrice_${Number(p.id)}"
+                      value="${Number(p.price)}"
+                      class="w-full min-h-[40px] bg-transparent font-code text-xs text-white focus:outline-none"
+                    />
+                  </div>
                   <button
                     type="button"
-                    onclick="updateAdminProductPrice(${p.id})"
-                    class="tap-btn px-3.5 py-2 rounded-xl bg-amberforge-500 text-obsidian-950 font-extrabold text-xs"
+                    onclick="updateProductPrice(${Number(p.id)})"
+                    class="tap-btn px-3 py-2 rounded-lg bg-amberforge-500 text-obsidian-950 font-extrabold text-xs"
                   >
                     Save ₹
                   </button>
                   <button
                     type="button"
-                    onclick="deleteAdminProduct(${p.id}, '${escapeHtml(p.name)}')"
-                    class="tap-btn ml-auto px-3.5 py-2 rounded-xl bg-red-600/20 border border-red-500/40 text-red-300 font-bold text-xs"
+                    onclick="confirmDeleteProduct(this, ${Number(p.id)})"
+                    class="tap-btn px-3 py-2 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300 font-bold text-xs"
                   >
                     Delete
                   </button>
@@ -2341,34 +2320,17 @@
           })
           .join('');
       } catch (err) {
-        listEl.innerHTML = '<div class="text-xs text-red-400">Could not load products from backend.</div>';
+        listEl.innerHTML = '<div class="text-xs text-red-400 py-3">Could not load live inventory while server wakes up.</div>';
       }
     }
 
-    async function toggleAdminProductStock(productId, nextStockState) {
-      try {
-        const res = await fetch(`${backendApiUrl}/api/products/${productId}`, {
-          method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${adminJwtToken}`
-          },
-          body: JSON.stringify({ inStock: nextStockState })
-        });
-        if (!res.ok) throw new Error('Stock update failed');
-        showToast('Updated stock status in Neon!', 'success');
-        loadAdminProductsList();
-        fetchAndRenderProducts();
-      } catch (err) {
-        showToast(err.message, 'error');
-      }
-    }
+    async function updateProductPrice(productId) {
+      const input = document.getElementById(`adminPrice_${productId}`);
+      if (!input || !adminJwtToken) return;
 
-    async function updateAdminProductPrice(productId) {
-      const input = document.getElementById(`adminPriceInput_${productId}`);
-      const newPrice = Number(input.value);
-      if (!newPrice || newPrice <= 0) {
-        showToast('Enter a valid price greater than 0', 'error');
+      const price = Number(input.value);
+      if (!price || price <= 0) {
+        showToast('Enter a valid price.', 'error');
         return;
       }
 
@@ -2379,139 +2341,200 @@
             'Content-Type': 'application/json',
             Authorization: `Bearer ${adminJwtToken}`
           },
-          body: JSON.stringify({ price: newPrice })
+          body: JSON.stringify({ price })
         });
-        if (!res.ok) throw new Error('Price update failed');
-        showToast(`Updated price to ${formatINR(newPrice)}!`, 'success');
-        fetchAndRenderProducts();
+        if (res.status === 401) {
+          handleAdminLogout();
+          return;
+        }
+        if (res.ok) {
+          showToast(`Updated price to ₹${price.toLocaleString('en-IN')}`, 'success');
+          fetchAndRenderProducts();
+        }
       } catch (err) {
-        showToast(err.message, 'error');
+        showToast('Failed to update price.', 'error');
       }
     }
 
-    async function deleteAdminProduct(productId, productName) {
+    async function toggleProductStock(productId, nextInStock) {
+      if (!adminJwtToken) return;
+
+      try {
+        const res = await fetch(`${backendApiUrl}/api/products/${productId}`, {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${adminJwtToken}`
+          },
+          body: JSON.stringify({ inStock: nextInStock })
+        });
+        if (res.status === 401) {
+          handleAdminLogout();
+          return;
+        }
+        if (res.ok) {
+          showToast(nextInStock ? 'Marked In Stock' : 'Marked On Order', 'success');
+          loadAdminProductsList();
+          fetchAndRenderProducts();
+        }
+      } catch (err) {
+        showToast('Failed to toggle stock status.', 'error');
+      }
+    }
+
+    async function confirmDeleteProduct(btnEl, productId) {
+      if (!adminJwtToken) return;
+
+      if (btnEl.dataset.armed !== 'true') {
+        btnEl.dataset.armed = 'true';
+        btnEl.textContent = 'Confirm?';
+        btnEl.className = 'tap-btn px-3 py-2 rounded-lg bg-red-600 text-white font-extrabold text-xs';
+        setTimeout(() => {
+          if (btnEl && btnEl.isConnected) {
+            btnEl.dataset.armed = 'false';
+            btnEl.textContent = 'Delete';
+            btnEl.className = 'tap-btn px-3 py-2 rounded-lg bg-red-500/15 border border-red-500/30 text-red-300 font-bold text-xs';
+          }
+        }, 3000);
+        return;
+      }
+
       try {
         const res = await fetch(`${backendApiUrl}/api/products/${productId}`, {
           method: 'DELETE',
           headers: { Authorization: `Bearer ${adminJwtToken}` }
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || 'Cannot delete product (may be linked to an existing quote)');
-
-        showToast(`Deleted "${productName}"`, 'info');
-        loadAdminProductsList();
-        fetchAndRenderProducts();
+        if (res.status === 401) {
+          handleAdminLogout();
+          return;
+        }
+        if (res.ok) {
+          showToast(`Deleted product #${productId}`, 'info');
+          loadAdminProductsList();
+          fetchAndRenderProducts();
+        }
       } catch (err) {
-        showToast(err.message, 'error');
+        showToast('Failed to delete product.', 'error');
       }
     }
 
-    // Tab 3: Customer Leads & Missed-Search Analytics
     async function loadAdminLeadsAndAnalytics() {
-      const leadsEl = document.getElementById('adminEnquiriesList');
+      const enquiriesEl = document.getElementById('adminEnquiriesList');
       const missedEl = document.getElementById('adminMissedSearchesList');
-      if (!leadsEl || !missedEl) return;
+      if (!enquiriesEl || !missedEl || !adminJwtToken) return;
+
+      enquiriesEl.innerHTML = '<div class="text-xs text-stone-400">Loading customer enquiries...</div>';
+      missedEl.innerHTML = '<div class="text-xs text-stone-400">Loading missed search analytics...</div>';
 
       try {
-        const [enqRes, missedRes] = await Promise.all([
-          fetch(`${backendApiUrl}/api/enquiries`, {
-            headers: { Authorization: `Bearer ${adminJwtToken}` }
-          }),
-          fetch(`${backendApiUrl}/api/missed-searches`, {
-            headers: { Authorization: `Bearer ${adminJwtToken}` }
-          })
+        const headers = { Authorization: `Bearer ${adminJwtToken}` };
+        const [enqRes, missRes] = await Promise.all([
+          fetch(`${backendApiUrl}/api/enquiries`, { headers }),
+          fetch(`${backendApiUrl}/api/missed-searches`, { headers })
         ]);
 
-        if (enqRes.status === 401 || missedRes.status === 401) {
+        if (enqRes.status === 401 || missRes.status === 401) {
           handleAdminLogout();
           return;
         }
 
         const enquiries = await enqRes.json();
-        const missed = await missedRes.json();
+        const missed = await missRes.json();
 
-        leadsEl.innerHTML = enquiries.length
-          ? enquiries
-              .map((e) => {
-                const cleanPhone = String(e.phone || '').replace(/\D/g, '');
-                const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
-                const replyText = encodeURIComponent(
-                  `Hello ${e.customer_name}, regarding your enquiry at National Auto Store Pipariya for "${e.part_needed}": `
-                );
-                return `
-                  <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-bold text-white">${escapeHtml(e.customer_name)}</span>
-                      <span class="font-code text-[11px] text-amberforge-400">${escapeHtml(e.phone)}</span>
-                    </div>
-                    <p class="text-xs text-stone-300">${escapeHtml(e.part_needed)}</p>
-                    <div class="flex gap-2 pt-1">
-                      <a href="tel:${escapeHtml(e.phone)}" class="tap-btn px-3 py-1.5 rounded-lg bg-obsidian-800 text-stone-200 text-[11px] font-bold">
-                        Call
-                      </a>
-                      <a href="https://wa.me/${waPhone}?text=${replyText}" target="_blank" rel="noopener noreferrer" class="tap-btn px-3 py-1.5 rounded-lg bg-[#16A34A] text-white text-[11px] font-bold">
-                        Reply on WhatsApp ↗
-                      </a>
-                    </div>
+        if (!Array.isArray(enquiries) || enquiries.length === 0) {
+          enquiriesEl.innerHTML = '<div class="p-3 rounded-xl bg-obsidian-900 text-xs text-stone-400">No customer enquiries logged yet.</div>';
+        } else {
+          enquiriesEl.innerHTML = enquiries
+            .map((e) => {
+              const cleanPhone = String(e.phone || '').replace(/\D/g, '');
+              const waPhone = cleanPhone.length === 10 ? `91${cleanPhone}` : cleanPhone;
+              const replyText = encodeURIComponent(
+                `Hello ${e.customer_name}, regarding your part enquiry at National Auto Store Pipariya (${e.part_needed}): `
+              );
+              return `
+                <div class="p-3.5 rounded-xl bg-obsidian-900 border border-white/10 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-white">${escapeHtml(e.customer_name)}</span>
+                    <span class="font-code text-[11px] text-amberforge-400">${escapeHtml(e.phone)}</span>
                   </div>
-                `;
-              })
-              .join('')
-          : '<div class="text-xs text-stone-400">No customer enquiries saved yet.</div>';
+                  <p class="text-xs text-stone-300">${escapeHtml(e.part_needed)}</p>
+                  ${
+                    waPhone
+                      ? `<a href="https://wa.me/${waPhone}?text=${replyText}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] font-bold text-emerald-400 pt-1">Reply on WhatsApp ↗</a>`
+                      : ''
+                  }
+                </div>
+              `;
+            })
+            .join('');
+        }
 
-        missedEl.innerHTML = missed.length
-          ? missed
-              .map(
-                (m) => `
-                  <div class="p-3 rounded-xl bg-obsidian-900 border border-amberforge-500/20 flex items-center justify-between text-xs">
-                    <span class="font-semibold text-white">"${escapeHtml(m.term)}"</span>
-                    <span class="font-code text-amberforge-400 font-bold">${m.times_searched}× searched</span>
-                  </div>
-                `
-              )
-              .join('')
-          : '<div class="text-xs text-stone-400">No missed search terms logged yet.</div>';
+        if (!Array.isArray(missed) || missed.length === 0) {
+          missedEl.innerHTML = '<div class="p-3 rounded-xl bg-obsidian-900 text-xs text-stone-400">No missed searches recorded yet.</div>';
+        } else {
+          missedEl.innerHTML = missed
+            .map(
+              (m) => `
+                <div class="px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 flex items-center justify-between text-xs">
+                  <span class="font-semibold text-white">"${escapeHtml(m.term)}"</span>
+                  <span class="font-code text-amberforge-400 font-bold">${Number(m.times_searched)}× searched</span>
+                </div>
+              `
+            )
+            .join('');
+        }
       } catch (err) {
-        leadsEl.innerHTML = '<div class="text-xs text-red-400">Failed to load admin analytics.</div>';
+        enquiriesEl.innerHTML = '<div class="text-xs text-red-400">Unable to load enquiries while server wakes up.</div>';
+        missedEl.innerHTML = '';
       }
     }
 
     // =====================================================================
-    // 9. INITIALIZE STOREFRONT ON PAGE LOAD WITH COLD-START AUTO-WAKE
+    // 9. PHOTO LIGHTBOX & INITIAL BOOTSTRAP
     // =====================================================================
-    function clearColdStartRetries() {
-      coldStartRetryTimers.forEach((id) => clearTimeout(id));
-      coldStartRetryTimers = [];
+    function openZoomModalById(productId) {
+      const product =
+        currentCatalogProducts.find((p) => Number(p.id) === Number(productId)) ||
+        DEFAULT_FALLBACK_PRODUCTS.find((p) => Number(p.id) === Number(productId));
+      if (!product) return;
+
+      const lightbox = document.getElementById('zoomLightbox');
+      const captionEl = document.getElementById('zoomCaption');
+      const imgEl = document.getElementById('zoomImageEl');
+      if (!lightbox || !captionEl || !imgEl) return;
+
+      captionEl.textContent = `${product.name} — ₹${Number(product.price).toLocaleString('en-IN')}`;
+      imgEl.dataset.productId = String(product.id);
+      imgEl._candidates = null;
+      imgEl._attemptIndex = 0;
+      imgEl.src = product.image || 'images/nbc-bearings.jpg';
+      lightbox.classList.remove('hidden');
     }
 
-    function scheduleColdStartRetries() {
-      clearColdStartRetries();
-      [5000, 15000, 30000].forEach((delayMs) => {
-        const timerId = setTimeout(async () => {
-          if (!isBackendOnline) {
-            await fetchAndRenderProducts();
-          }
-        }, delayMs);
-        coldStartRetryTimers.push(timerId);
-      });
+    function closeZoomModal() {
+      const lightbox = document.getElementById('zoomLightbox');
+      if (lightbox) lightbox.classList.add('hidden');
     }
 
-    async function initNationalAutoStore() {
-      saveBasketState();
-      // Render built-in 15-item catalog immediately so mobile visitors never wait
-      renderProductCards(DEFAULT_FALLBACK_PRODUCTS);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuoteModal();
+        closeAdminDrawer();
+        closeZoomModal();
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateBasketBadgeCount();
+      renderProductCards(DEFAULT_FALLBACK_PRODUCTS, false);
       updateDbStatusBadge(false, true);
-      const connected = await fetchAndRenderProducts();
-      if (!connected) {
-        scheduleColdStartRetries();
-      }
-    }
 
-    if (document.readyState === 'loading') {
-      window.addEventListener('DOMContentLoaded', initNationalAutoStore);
-    } else {
-      initNationalAutoStore();
-    }
+      fetchAndRenderProducts().then((isLive) => {
+        if (!isLive) {
+          scheduleColdStartRetries();
+        }
+      });
+    });
   </script>
 </body>
 </html>
